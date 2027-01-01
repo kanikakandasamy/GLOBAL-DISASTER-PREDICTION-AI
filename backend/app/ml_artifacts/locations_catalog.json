@@ -1,0 +1,702 @@
+[
+  {
+    "location_id": "Bamako_ML",
+    "name": "Bamako",
+    "country": "Mali",
+    "region": "Africa",
+    "climate_zone": "Tropical Savanna Upper Niger",
+    "latitude": 12.6392,
+    "longitude": -8.0029,
+    "elevation_m": 329.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 34.08,
+      "train_tmax_p90_c": 41.2,
+      "train_tmin_p50_c": 22.9
+    }
+  },
+  {
+    "location_id": "Bangkok_TH",
+    "name": "Bangkok",
+    "country": "Thailand",
+    "region": "Southeast Asia",
+    "climate_zone": "Tropical Savanna Chao Phraya Delta",
+    "latitude": 13.7563,
+    "longitude": 100.5018,
+    "elevation_m": 4.0,
+    "ghcn_station_id": "TH000048455",
+    "geo_holdout": true,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 31.91,
+      "train_tmax_p90_c": 37.3,
+      "train_tmin_p50_c": 25.1
+    }
+  },
+  {
+    "location_id": "Bogota_CO",
+    "name": "Bogota",
+    "country": "Colombia",
+    "region": "South America",
+    "climate_zone": "Tropical Highland",
+    "latitude": 4.711,
+    "longitude": -74.0721,
+    "elevation_m": 2557.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 18.99,
+      "train_tmax_p90_c": 28.0,
+      "train_tmin_p50_c": 12.0
+    }
+  },
+  {
+    "location_id": "Brazzaville_CG",
+    "name": "Brazzaville",
+    "country": "Republic of the Congo",
+    "region": "Africa",
+    "climate_zone": "Tropical Savanna Congo Basin",
+    "latitude": -4.2634,
+    "longitude": 15.2429,
+    "elevation_m": 312.0,
+    "ghcn_station_id": null,
+    "geo_holdout": true,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 30.22,
+      "train_tmax_p90_c": 33.5,
+      "train_tmin_p50_c": 22.3
+    }
+  },
+  {
+    "location_id": "Brisbane_AU",
+    "name": "Brisbane",
+    "country": "Australia",
+    "region": "Oceania",
+    "climate_zone": "Humid Subtropical River Basin",
+    "latitude": -27.4705,
+    "longitude": 153.026,
+    "elevation_m": 27.0,
+    "ghcn_station_id": "ASN00040913",
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 25.31,
+      "train_tmax_p90_c": 33.19,
+      "train_tmin_p50_c": 16.5
+    }
+  },
+  {
+    "location_id": "Budapest_HU",
+    "name": "Budapest",
+    "country": "Hungary",
+    "region": "Europe",
+    "climate_zone": "Humid Continental Danube Basin",
+    "latitude": 47.4979,
+    "longitude": 19.0402,
+    "elevation_m": 113.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 16.19,
+      "train_tmax_p90_c": 33.3,
+      "train_tmin_p50_c": 12.0
+    }
+  },
+  {
+    "location_id": "Dhaka_BD",
+    "name": "Dhaka",
+    "country": "Bangladesh",
+    "region": "South Asia",
+    "climate_zone": "Tropical Delta Monsoon",
+    "latitude": 23.8103,
+    "longitude": 90.4125,
+    "elevation_m": 19.0,
+    "ghcn_station_id": "BGM00041923",
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 29.71,
+      "train_tmax_p90_c": 36.39,
+      "train_tmin_p50_c": 23.7
+    }
+  },
+  {
+    "location_id": "Durban_ZA",
+    "name": "Durban",
+    "country": "South Africa",
+    "region": "Africa",
+    "climate_zone": "Humid Subtropical Coastal",
+    "latitude": -29.8587,
+    "longitude": 31.0218,
+    "elevation_m": 25.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 24.54,
+      "train_tmax_p90_c": 30.5,
+      "train_tmin_p50_c": 17.6
+    }
+  },
+  {
+    "location_id": "Frankfurt_DE",
+    "name": "Frankfurt",
+    "country": "Germany",
+    "region": "Europe",
+    "climate_zone": "Temperate Rhine-Main Basin",
+    "latitude": 50.1109,
+    "longitude": 8.6821,
+    "elevation_m": 103.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 15.08,
+      "train_tmax_p90_c": 32.0,
+      "train_tmin_p50_c": 12.0
+    }
+  },
+  {
+    "location_id": "Guwahati_IN",
+    "name": "Guwahati",
+    "country": "India",
+    "region": "South Asia",
+    "climate_zone": "Subtropical Brahmaputra Monsoon",
+    "latitude": 26.1445,
+    "longitude": 91.7362,
+    "elevation_m": 52.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 28.51,
+      "train_tmax_p90_c": 34.2,
+      "train_tmin_p50_c": 21.0
+    }
+  },
+  {
+    "location_id": "Hanoi_VN",
+    "name": "Hanoi",
+    "country": "Vietnam",
+    "region": "Southeast Asia",
+    "climate_zone": "Humid Subtropical Red River Basin",
+    "latitude": 21.0285,
+    "longitude": 105.8542,
+    "elevation_m": 19.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 27.27,
+      "train_tmax_p90_c": 36.09,
+      "train_tmin_p50_c": 21.8
+    }
+  },
+  {
+    "location_id": "Houston_US",
+    "name": "Houston",
+    "country": "USA",
+    "region": "North America",
+    "climate_zone": "Humid Subtropical Gulf Flood Zone",
+    "latitude": 29.7604,
+    "longitude": -95.3698,
+    "elevation_m": 20.0,
+    "ghcn_station_id": "USW00012918",
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 25.96,
+      "train_tmax_p90_c": 37.0,
+      "train_tmin_p50_c": 17.3
+    }
+  },
+  {
+    "location_id": "Jakarta_ID",
+    "name": "Jakarta",
+    "country": "Indonesia",
+    "region": "Southeast Asia",
+    "climate_zone": "Equatorial Tropical Monsoon",
+    "latitude": -6.2088,
+    "longitude": 106.8456,
+    "elevation_m": 12.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 30.35,
+      "train_tmax_p90_c": 33.8,
+      "train_tmin_p50_c": 23.75
+    }
+  },
+  {
+    "location_id": "Kampala_UG",
+    "name": "Kampala",
+    "country": "Uganda",
+    "region": "Africa",
+    "climate_zone": "Tropical Rainforest Lake Basin",
+    "latitude": 0.3476,
+    "longitude": 32.5825,
+    "elevation_m": 1174.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 25.19,
+      "train_tmax_p90_c": 29.4,
+      "train_tmin_p50_c": 18.1
+    }
+  },
+  {
+    "location_id": "Khartoum_SD",
+    "name": "Khartoum",
+    "country": "Sudan",
+    "region": "Africa",
+    "climate_zone": "Hot Arid Nile Confluence",
+    "latitude": 15.5007,
+    "longitude": 32.5599,
+    "elevation_m": 386.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 36.82,
+      "train_tmax_p90_c": 43.39,
+      "train_tmin_p50_c": 25.2
+    }
+  },
+  {
+    "location_id": "Kolkata_IN",
+    "name": "Kolkata",
+    "country": "India",
+    "region": "South Asia",
+    "climate_zone": "Tropical Wet-Dry Delta",
+    "latitude": 22.5726,
+    "longitude": 88.3639,
+    "elevation_m": 12.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 30.68,
+      "train_tmax_p90_c": 38.69,
+      "train_tmin_p50_c": 24.7
+    }
+  },
+  {
+    "location_id": "London_UK",
+    "name": "London",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "climate_zone": "Maritime Temperate Basin",
+    "latitude": 51.5074,
+    "longitude": -0.1278,
+    "elevation_m": 16.0,
+    "ghcn_station_id": "UKM00003772",
+    "geo_holdout": true,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 14.47,
+      "train_tmax_p90_c": 28.0,
+      "train_tmin_p50_c": 12.0
+    }
+  },
+  {
+    "location_id": "Manaus_BR",
+    "name": "Manaus",
+    "country": "Brazil",
+    "region": "South America",
+    "climate_zone": "Equatorial Amazon Basin",
+    "latitude": -3.119,
+    "longitude": -60.0217,
+    "elevation_m": 47.0,
+    "ghcn_station_id": "BRM00082331",
+    "geo_holdout": true,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 30.04,
+      "train_tmax_p90_c": 35.3,
+      "train_tmin_p50_c": 24.1
+    }
+  },
+  {
+    "location_id": "Manila_PH",
+    "name": "Manila",
+    "country": "Philippines",
+    "region": "Southeast Asia",
+    "climate_zone": "Tropical Monsoon Typhoon Corridor",
+    "latitude": 14.5995,
+    "longitude": 120.9842,
+    "elevation_m": 9.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 30.12,
+      "train_tmax_p90_c": 35.3,
+      "train_tmin_p50_c": 24.8
+    }
+  },
+  {
+    "location_id": "Melbourne_AU",
+    "name": "Melbourne",
+    "country": "Australia",
+    "region": "Oceania",
+    "climate_zone": "Temperate Oceanic Yarra Basin",
+    "latitude": -37.8136,
+    "longitude": 144.9631,
+    "elevation_m": 19.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 19.71,
+      "train_tmax_p90_c": 35.6,
+      "train_tmin_p50_c": 12.0
+    }
+  },
+  {
+    "location_id": "MexicoCity_MX",
+    "name": "Mexico City",
+    "country": "Mexico",
+    "region": "North America",
+    "climate_zone": "Subtropical Highland Basin",
+    "latitude": 19.4326,
+    "longitude": -99.1332,
+    "elevation_m": 2230.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 22.81,
+      "train_tmax_p90_c": 29.7,
+      "train_tmin_p50_c": 12.0
+    }
+  },
+  {
+    "location_id": "Montreal_CA",
+    "name": "Montreal",
+    "country": "Canada",
+    "region": "North America",
+    "climate_zone": "Humid Continental St. Lawrence",
+    "latitude": 45.5017,
+    "longitude": -73.5673,
+    "elevation_m": 76.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 11.78,
+      "train_tmax_p90_c": 30.8,
+      "train_tmin_p50_c": 12.0
+    }
+  },
+  {
+    "location_id": "Nairobi_KE",
+    "name": "Nairobi",
+    "country": "Kenya",
+    "region": "Africa",
+    "climate_zone": "Subtropical Highland",
+    "latitude": -1.2921,
+    "longitude": 36.8219,
+    "elevation_m": 1668.0,
+    "ghcn_station_id": "KEM00063741",
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 24.46,
+      "train_tmax_p90_c": 29.69,
+      "train_tmin_p50_c": 14.7
+    }
+  },
+  {
+    "location_id": "NewYork_US",
+    "name": "New York",
+    "country": "USA",
+    "region": "North America",
+    "climate_zone": "Humid Subtropical / Temperate Coastal",
+    "latitude": 40.7812,
+    "longitude": -73.9665,
+    "elevation_m": 33.0,
+    "ghcn_station_id": "USW00094728",
+    "geo_holdout": true,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 16.71,
+      "train_tmax_p90_c": 33.3,
+      "train_tmin_p50_c": 12.0
+    }
+  },
+  {
+    "location_id": "Paris_FR",
+    "name": "Paris",
+    "country": "France",
+    "region": "Europe",
+    "climate_zone": "Oceanic Temperate Seine Basin",
+    "latitude": 48.8566,
+    "longitude": 2.3522,
+    "elevation_m": 36.0,
+    "ghcn_station_id": "FRM00007156",
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 16.02,
+      "train_tmax_p90_c": 30.4,
+      "train_tmin_p50_c": 12.0
+    }
+  },
+  {
+    "location_id": "Patna_IN",
+    "name": "Patna",
+    "country": "India",
+    "region": "South Asia",
+    "climate_zone": "Subtropical Monsoon River Basin",
+    "latitude": 25.5941,
+    "longitude": 85.1376,
+    "elevation_m": 55.0,
+    "ghcn_station_id": "IN004102500",
+    "geo_holdout": true,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 30.54,
+      "train_tmax_p90_c": 41.59,
+      "train_tmin_p50_c": 22.95
+    }
+  },
+  {
+    "location_id": "Phoenix_US",
+    "name": "Phoenix",
+    "country": "USA",
+    "region": "North America",
+    "climate_zone": "Hot Arid Desert",
+    "latitude": 33.4484,
+    "longitude": -112.074,
+    "elevation_m": 333.0,
+    "ghcn_station_id": "USW00023183",
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 30.92,
+      "train_tmax_p90_c": 44.6,
+      "train_tmin_p50_c": 16.0
+    }
+  },
+  {
+    "location_id": "Rome_IT",
+    "name": "Rome",
+    "country": "Italy",
+    "region": "Europe",
+    "climate_zone": "Mediterranean Tiber Basin",
+    "latitude": 41.9028,
+    "longitude": 12.4964,
+    "elevation_m": 58.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 20.84,
+      "train_tmax_p90_c": 35.7,
+      "train_tmin_p50_c": 12.0
+    }
+  },
+  {
+    "location_id": "Rosario_AR",
+    "name": "Rosario",
+    "country": "Argentina",
+    "region": "South America",
+    "climate_zone": "Humid Subtropical Parana Basin",
+    "latitude": -32.9442,
+    "longitude": -60.6505,
+    "elevation_m": 31.0,
+    "ghcn_station_id": "ARM00087480",
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 23.22,
+      "train_tmax_p90_c": 34.3,
+      "train_tmin_p50_c": 13.65
+    }
+  },
+  {
+    "location_id": "SaoPaulo_BR",
+    "name": "Sao Paulo",
+    "country": "Brazil",
+    "region": "South America",
+    "climate_zone": "Humid Subtropical Highland",
+    "latitude": -23.5505,
+    "longitude": -46.6333,
+    "elevation_m": 758.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 24.58,
+      "train_tmax_p90_c": 32.0,
+      "train_tmin_p50_c": 16.3
+    }
+  },
+  {
+    "location_id": "Seoul_KR",
+    "name": "Seoul",
+    "country": "South Korea",
+    "region": "East Asia",
+    "climate_zone": "Humid Continental Monsoon",
+    "latitude": 37.5665,
+    "longitude": 126.978,
+    "elevation_m": 34.0,
+    "ghcn_station_id": "KSM00047108",
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 16.53,
+      "train_tmax_p90_c": 33.3,
+      "train_tmin_p50_c": 12.0
+    }
+  },
+  {
+    "location_id": "Seville_ES",
+    "name": "Seville",
+    "country": "Spain",
+    "region": "Europe",
+    "climate_zone": "Mediterranean Hot-Summer Heat Zone",
+    "latitude": 37.3891,
+    "longitude": -5.9845,
+    "elevation_m": 18.0,
+    "ghcn_station_id": "SPE00120512",
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 25.16,
+      "train_tmax_p90_c": 40.0,
+      "train_tmin_p50_c": 13.35
+    }
+  },
+  {
+    "location_id": "StLouis_US",
+    "name": "St. Louis",
+    "country": "USA",
+    "region": "North America",
+    "climate_zone": "Humid Continental Mississippi Basin",
+    "latitude": 38.627,
+    "longitude": -90.1994,
+    "elevation_m": 145.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 19.38,
+      "train_tmax_p90_c": 35.6,
+      "train_tmin_p50_c": 12.0
+    }
+  },
+  {
+    "location_id": "Tokyo_JP",
+    "name": "Tokyo",
+    "country": "Japan",
+    "region": "East Asia",
+    "climate_zone": "Humid Subtropical Coastal",
+    "latitude": 35.6762,
+    "longitude": 139.6503,
+    "elevation_m": 37.0,
+    "ghcn_station_id": "JA000047662",
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 19.29,
+      "train_tmax_p90_c": 33.7,
+      "train_tmin_p50_c": 12.0
+    }
+  },
+  {
+    "location_id": "Wuhan_CN",
+    "name": "Wuhan",
+    "country": "China",
+    "region": "East Asia",
+    "climate_zone": "Humid Subtropical Yangtze Basin",
+    "latitude": 30.5928,
+    "longitude": 114.3055,
+    "elevation_m": 15.0,
+    "ghcn_station_id": null,
+    "geo_holdout": false,
+    "baseline_summary_json": {
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 21.66,
+      "train_tmax_p90_c": 36.69,
+      "train_tmin_p50_c": 14.65
+    }
+  }
+]

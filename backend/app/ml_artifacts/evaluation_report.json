@@ -1,0 +1,1207 @@
+{
+  "generated_at_utc": "2027-01-01T17:27:43.636405+00:00",
+  "training_mode": "full",
+  "dataset_summary": {
+    "training_mode": "full",
+    "chronological_splits": {
+      "train_baseline": "2010-01-01..2021-12-31",
+      "val": "2022-01-01..2023-12-31",
+      "test": "2024-01-01..2025-12-31"
+    },
+    "location_selection_summary": {
+      "initial_candidates": 39,
+      "final_selected_count": 35,
+      "excluded_count": 4,
+      "geo_train_count": 29,
+      "geo_holdout_count": 6,
+      "final_selected_by_region": {
+        "South Asia": 4,
+        "Southeast Asia": 4,
+        "East Asia": 3,
+        "Africa": 6,
+        "Europe": 6,
+        "North America": 6,
+        "South America": 4,
+        "Oceania": 2
+      }
+    },
+    "datasets": {
+      "flood_risk_full": {
+        "rows": 204540,
+        "positive_label_count": 18378,
+        "positive_rate_pct": 8.985
+      },
+      "heavy_rainfall_full": {
+        "rows": 204540,
+        "positive_label_count": 4041,
+        "positive_rate_pct": 1.976
+      },
+      "heatwave_risk_full": {
+        "rows": 204540,
+        "positive_label_count": 6855,
+        "positive_rate_pct": 3.351
+      },
+      "ghcn_reanalysis_comparison_full": {
+        "rows": 81816,
+        "positive_label_count": null,
+        "positive_rate_pct": null
+      }
+    }
+  },
+  "hazards": {
+    "flood": {
+      "selected_model": "HistGradientBoostingClassifier (Sigmoid Calibrated)",
+      "base_estimator_name": "HistGradientBoostingClassifier",
+      "decision_threshold": 0.24,
+      "horizon_label": "Next 72h (GloFAS hydrological extreme proxy)",
+      "label_definition_note": "Hydrological proxy label derived from 2010-2021 GloFAS discharge percentiles plus physical precipitation/soil-moisture gates; not verified historical flood records.",
+      "feature_count": 17,
+      "feature_names": [
+        "elevation_m",
+        "precip_1d_mm",
+        "precip_3d_sum_mm",
+        "precip_7d_sum_mm",
+        "precip_14d_sum_mm",
+        "precipitation_hours",
+        "soil_moisture_0_7cm_mean",
+        "soil_moisture_0_7cm_max",
+        "rh_mean_pct",
+        "pressure_msl_mean_hpa",
+        "river_discharge_m3s",
+        "river_discharge_max_m3s",
+        "river_discharge_3d_mean_m3s",
+        "river_discharge_change_1d_m3s",
+        "river_discharge_anomaly_ratio",
+        "month_sin",
+        "month_cos"
+      ],
+      "feature_importances": {
+        "elevation_m": 0.1164,
+        "precip_1d_mm": 0.0,
+        "precip_3d_sum_mm": 0.0815,
+        "precip_7d_sum_mm": 0.0124,
+        "precip_14d_sum_mm": 0.0051,
+        "precipitation_hours": 0.0,
+        "soil_moisture_0_7cm_mean": 0.0183,
+        "soil_moisture_0_7cm_max": 0.0108,
+        "rh_mean_pct": 0.0093,
+        "pressure_msl_mean_hpa": 0.0,
+        "river_discharge_m3s": 0.0846,
+        "river_discharge_max_m3s": 0.0,
+        "river_discharge_3d_mean_m3s": 0.0232,
+        "river_discharge_change_1d_m3s": 0.0207,
+        "river_discharge_anomaly_ratio": 0.6008,
+        "month_sin": 0.0077,
+        "month_cos": 0.0093
+      },
+      "candidate_comparison_on_val": [
+        {
+          "model_name": "LogisticRegression",
+          "val_pr_auc": 0.5789,
+          "val_roc_auc": 0.9248,
+          "val_brier_score": 0.0528,
+          "val_log_loss": 0.1812
+        },
+        {
+          "model_name": "RandomForestClassifier",
+          "val_pr_auc": 0.6971,
+          "val_roc_auc": 0.9528,
+          "val_brier_score": 0.0431,
+          "val_log_loss": 0.1465
+        },
+        {
+          "model_name": "HistGradientBoostingClassifier",
+          "val_pr_auc": 0.7197,
+          "val_roc_auc": 0.9557,
+          "val_brier_score": 0.0453,
+          "val_log_loss": 0.1485
+        }
+      ],
+      "split_metrics": {
+        "train": {
+          "rows": 127020,
+          "positive_count": 11298,
+          "negative_count": 115722,
+          "positive_rate_pct": 8.895,
+          "roc_auc": 0.9657,
+          "pr_auc": 0.7778,
+          "f1": 0.6839,
+          "precision": 0.6365,
+          "recall": 0.7389,
+          "brier_score": 0.044,
+          "log_loss": 0.1438,
+          "decision_threshold": 0.24,
+          "confusion_matrix": {
+            "tn": 110954,
+            "fp": 4768,
+            "fn": 2950,
+            "tp": 8348
+          }
+        },
+        "val": {
+          "rows": 21083,
+          "positive_count": 1756,
+          "negative_count": 19327,
+          "positive_rate_pct": 8.329,
+          "roc_auc": 0.9557,
+          "pr_auc": 0.7197,
+          "f1": 0.6521,
+          "precision": 0.6488,
+          "recall": 0.6555,
+          "brier_score": 0.0453,
+          "log_loss": 0.1485,
+          "decision_threshold": 0.24,
+          "confusion_matrix": {
+            "tn": 18704,
+            "fp": 623,
+            "fn": 605,
+            "tp": 1151
+          }
+        },
+        "test_temporal": {
+          "rows": 21199,
+          "positive_count": 2022,
+          "negative_count": 19177,
+          "positive_rate_pct": 9.538,
+          "roc_auc": 0.9615,
+          "pr_auc": 0.774,
+          "f1": 0.6833,
+          "precision": 0.7041,
+          "recall": 0.6637,
+          "brier_score": 0.0489,
+          "log_loss": 0.1563,
+          "decision_threshold": 0.24,
+          "confusion_matrix": {
+            "tn": 18613,
+            "fp": 564,
+            "fn": 680,
+            "tp": 1342
+          }
+        },
+        "test_geo_holdout_all": {
+          "rows": 35028,
+          "positive_count": 3273,
+          "negative_count": 31755,
+          "positive_rate_pct": 9.344,
+          "roc_auc": 0.9461,
+          "pr_auc": 0.6705,
+          "f1": 0.5354,
+          "precision": 0.7504,
+          "recall": 0.4161,
+          "brier_score": 0.0588,
+          "log_loss": 0.1845,
+          "decision_threshold": 0.24,
+          "confusion_matrix": {
+            "tn": 31302,
+            "fp": 453,
+            "fn": 1911,
+            "tp": 1362
+          }
+        },
+        "test_geo_holdout_recent": {
+          "rows": 4386,
+          "positive_count": 366,
+          "negative_count": 4020,
+          "positive_rate_pct": 8.345,
+          "roc_auc": 0.9645,
+          "pr_auc": 0.7126,
+          "f1": 0.4972,
+          "precision": 0.7746,
+          "recall": 0.3661,
+          "brier_score": 0.0529,
+          "log_loss": 0.1636,
+          "decision_threshold": 0.24,
+          "confusion_matrix": {
+            "tn": 3981,
+            "fp": 39,
+            "fn": 232,
+            "tp": 134
+          }
+        }
+      },
+      "geo_holdout_city_metrics": [
+        {
+          "location_id": "Bangkok_TH",
+          "region": "Southeast Asia",
+          "rows": 5838,
+          "positive_count": 674,
+          "negative_count": 5164,
+          "positive_rate_pct": 11.545,
+          "roc_auc": 0.9532,
+          "pr_auc": 0.7599,
+          "f1": 0.6811,
+          "precision": 0.6454,
+          "recall": 0.7211,
+          "brier_score": 0.0556,
+          "log_loss": 0.1793,
+          "decision_threshold": 0.24,
+          "confusion_matrix": {
+            "tn": 4897,
+            "fp": 267,
+            "fn": 188,
+            "tp": 486
+          }
+        },
+        {
+          "location_id": "Brazzaville_CG",
+          "region": "Africa",
+          "rows": 5838,
+          "positive_count": 306,
+          "negative_count": 5532,
+          "positive_rate_pct": 5.242,
+          "roc_auc": 0.9863,
+          "pr_auc": 0.8226,
+          "f1": 0.6996,
+          "precision": 0.7958,
+          "recall": 0.6242,
+          "brier_score": 0.0312,
+          "log_loss": 0.0994,
+          "decision_threshold": 0.24,
+          "confusion_matrix": {
+            "tn": 5483,
+            "fp": 49,
+            "fn": 115,
+            "tp": 191
+          }
+        },
+        {
+          "location_id": "London_UK",
+          "region": "Europe",
+          "rows": 5838,
+          "positive_count": 577,
+          "negative_count": 5261,
+          "positive_rate_pct": 9.884,
+          "roc_auc": 0.9726,
+          "pr_auc": 0.8398,
+          "f1": 0.7364,
+          "precision": 0.7992,
+          "recall": 0.6828,
+          "brier_score": 0.052,
+          "log_loss": 0.1616,
+          "decision_threshold": 0.24,
+          "confusion_matrix": {
+            "tn": 5162,
+            "fp": 99,
+            "fn": 183,
+            "tp": 394
+          }
+        },
+        {
+          "location_id": "Manaus_BR",
+          "region": "South America",
+          "rows": 5838,
+          "positive_count": 598,
+          "negative_count": 5240,
+          "positive_rate_pct": 10.243,
+          "roc_auc": 0.8853,
+          "pr_auc": 0.4547,
+          "f1": 0.1175,
+          "precision": 0.7755,
+          "recall": 0.0635,
+          "brier_score": 0.079,
+          "log_loss": 0.2515,
+          "decision_threshold": 0.24,
+          "confusion_matrix": {
+            "tn": 5229,
+            "fp": 11,
+            "fn": 560,
+            "tp": 38
+          }
+        },
+        {
+          "location_id": "NewYork_US",
+          "region": "North America",
+          "rows": 5838,
+          "positive_count": 470,
+          "negative_count": 5368,
+          "positive_rate_pct": 8.051,
+          "roc_auc": 0.8893,
+          "pr_auc": 0.5206,
+          "f1": 0.2243,
+          "precision": 0.8243,
+          "recall": 0.1298,
+          "brier_score": 0.0619,
+          "log_loss": 0.2078,
+          "decision_threshold": 0.24,
+          "confusion_matrix": {
+            "tn": 5355,
+            "fp": 13,
+            "fn": 409,
+            "tp": 61
+          }
+        },
+        {
+          "location_id": "Patna_IN",
+          "region": "South Asia",
+          "rows": 5838,
+          "positive_count": 648,
+          "negative_count": 5190,
+          "positive_rate_pct": 11.1,
+          "roc_auc": 0.9669,
+          "pr_auc": 0.7845,
+          "f1": 0.4496,
+          "precision": 0.932,
+          "recall": 0.2963,
+          "brier_score": 0.073,
+          "log_loss": 0.2071,
+          "decision_threshold": 0.24,
+          "confusion_matrix": {
+            "tn": 5176,
+            "fp": 14,
+            "fn": 456,
+            "tp": 192
+          }
+        }
+      ],
+      "calibration_curve_bins": [
+        {
+          "mean_predicted_prob": 0.0008,
+          "empirical_positive_rate": 0.0
+        },
+        {
+          "mean_predicted_prob": 0.0014,
+          "empirical_positive_rate": 0.0
+        },
+        {
+          "mean_predicted_prob": 0.0026,
+          "empirical_positive_rate": 0.0
+        },
+        {
+          "mean_predicted_prob": 0.0058,
+          "empirical_positive_rate": 0.0008
+        },
+        {
+          "mean_predicted_prob": 0.016,
+          "empirical_positive_rate": 0.0042
+        },
+        {
+          "mean_predicted_prob": 0.0453,
+          "empirical_positive_rate": 0.0328
+        },
+        {
+          "mean_predicted_prob": 0.1199,
+          "empirical_positive_rate": 0.1321
+        },
+        {
+          "mean_predicted_prob": 0.3652,
+          "empirical_positive_rate": 0.5932
+        }
+      ]
+    },
+    "heavy_rainfall": {
+      "selected_model": "RandomForestClassifier (Sigmoid Calibrated)",
+      "base_estimator_name": "RandomForestClassifier",
+      "decision_threshold": 0.05,
+      "horizon_label": "Next 24h",
+      "label_definition_note": "Strictly lagged day-t meteorology predicting whether day-(t+1) precipitation meets or exceeds max(15.0 mm, location train wet-day 95th percentile).",
+      "feature_count": 17,
+      "feature_names": [
+        "elevation_m",
+        "temp_max_c_lag0",
+        "temp_min_c_lag0",
+        "rh_mean_pct_lag0",
+        "rh_min_pct_lag0",
+        "pressure_msl_mean_hpa_lag0",
+        "pressure_msl_min_hpa_lag0",
+        "pressure_drop_24h_hpa",
+        "wind_speed_max_kmh_lag0",
+        "wind_gusts_max_kmh_lag0",
+        "precip_1d_mm_lag0",
+        "precip_3d_sum_mm_lag0",
+        "precip_hours_lag0",
+        "soil_moisture_0_7cm_mean_lag0",
+        "month_sin",
+        "month_cos",
+        "regional_heavy_rain_threshold_mm"
+      ],
+      "feature_importances": {
+        "elevation_m": 0.0195,
+        "temp_max_c_lag0": 0.0317,
+        "temp_min_c_lag0": 0.0682,
+        "rh_mean_pct_lag0": 0.1025,
+        "rh_min_pct_lag0": 0.1114,
+        "pressure_msl_mean_hpa_lag0": 0.0065,
+        "pressure_msl_min_hpa_lag0": 0.0137,
+        "pressure_drop_24h_hpa": 0.0483,
+        "wind_speed_max_kmh_lag0": 0.0,
+        "wind_gusts_max_kmh_lag0": 0.0135,
+        "precip_1d_mm_lag0": 0.2227,
+        "precip_3d_sum_mm_lag0": 0.13,
+        "precip_hours_lag0": 0.1612,
+        "soil_moisture_0_7cm_mean_lag0": 0.0512,
+        "month_sin": 0.0065,
+        "month_cos": 0.0022,
+        "regional_heavy_rain_threshold_mm": 0.011
+      },
+      "candidate_comparison_on_val": [
+        {
+          "model_name": "LogisticRegression",
+          "val_pr_auc": 0.0816,
+          "val_roc_auc": 0.7906,
+          "val_brier_score": 0.0193,
+          "val_log_loss": 0.0883
+        },
+        {
+          "model_name": "RandomForestClassifier",
+          "val_pr_auc": 0.0961,
+          "val_roc_auc": 0.8039,
+          "val_brier_score": 0.0191,
+          "val_log_loss": 0.0875
+        },
+        {
+          "model_name": "HistGradientBoostingClassifier",
+          "val_pr_auc": 0.0917,
+          "val_roc_auc": 0.8022,
+          "val_brier_score": 0.0192,
+          "val_log_loss": 0.0869
+        }
+      ],
+      "split_metrics": {
+        "train": {
+          "rows": 127078,
+          "positive_count": 2289,
+          "negative_count": 124789,
+          "positive_rate_pct": 1.801,
+          "roc_auc": 0.9488,
+          "pr_auc": 0.2358,
+          "f1": 0.2399,
+          "precision": 0.1425,
+          "recall": 0.7575,
+          "brier_score": 0.0157,
+          "log_loss": 0.0626,
+          "decision_threshold": 0.05,
+          "confusion_matrix": {
+            "tn": 114355,
+            "fp": 10434,
+            "fn": 555,
+            "tp": 1734
+          }
+        },
+        "val": {
+          "rows": 21141,
+          "positive_count": 426,
+          "negative_count": 20715,
+          "positive_rate_pct": 2.015,
+          "roc_auc": 0.8039,
+          "pr_auc": 0.0961,
+          "f1": 0.1446,
+          "precision": 0.0892,
+          "recall": 0.3826,
+          "brier_score": 0.0191,
+          "log_loss": 0.0875,
+          "decision_threshold": 0.05,
+          "confusion_matrix": {
+            "tn": 19050,
+            "fp": 1665,
+            "fn": 263,
+            "tp": 163
+          }
+        },
+        "test_temporal": {
+          "rows": 21199,
+          "positive_count": 492,
+          "negative_count": 20707,
+          "positive_rate_pct": 2.321,
+          "roc_auc": 0.8174,
+          "pr_auc": 0.1084,
+          "f1": 0.1658,
+          "precision": 0.1039,
+          "recall": 0.4106,
+          "brier_score": 0.0217,
+          "log_loss": 0.096,
+          "decision_threshold": 0.05,
+          "confusion_matrix": {
+            "tn": 18965,
+            "fp": 1742,
+            "fn": 290,
+            "tp": 202
+          }
+        },
+        "test_geo_holdout_all": {
+          "rows": 35052,
+          "positive_count": 833,
+          "negative_count": 34219,
+          "positive_rate_pct": 2.376,
+          "roc_auc": 0.7632,
+          "pr_auc": 0.0873,
+          "f1": 0.1278,
+          "precision": 0.0763,
+          "recall": 0.3926,
+          "brier_score": 0.0225,
+          "log_loss": 0.102,
+          "decision_threshold": 0.05,
+          "confusion_matrix": {
+            "tn": 30261,
+            "fp": 3958,
+            "fn": 506,
+            "tp": 327
+          }
+        },
+        "test_geo_holdout_recent": {
+          "rows": 4386,
+          "positive_count": 132,
+          "negative_count": 4254,
+          "positive_rate_pct": 3.01,
+          "roc_auc": 0.7374,
+          "pr_auc": 0.0793,
+          "f1": 0.1032,
+          "precision": 0.0656,
+          "recall": 0.2424,
+          "brier_score": 0.0289,
+          "log_loss": 0.1303,
+          "decision_threshold": 0.05,
+          "confusion_matrix": {
+            "tn": 3798,
+            "fp": 456,
+            "fn": 100,
+            "tp": 32
+          }
+        }
+      },
+      "geo_holdout_city_metrics": [
+        {
+          "location_id": "Bangkok_TH",
+          "region": "Southeast Asia",
+          "rows": 5842,
+          "positive_count": 170,
+          "negative_count": 5672,
+          "positive_rate_pct": 2.91,
+          "roc_auc": 0.7993,
+          "pr_auc": 0.1389,
+          "f1": 0.1792,
+          "precision": 0.1086,
+          "recall": 0.5118,
+          "brier_score": 0.0269,
+          "log_loss": 0.1144,
+          "decision_threshold": 0.05,
+          "confusion_matrix": {
+            "tn": 4958,
+            "fp": 714,
+            "fn": 83,
+            "tp": 87
+          }
+        },
+        {
+          "location_id": "Brazzaville_CG",
+          "region": "Africa",
+          "rows": 5842,
+          "positive_count": 178,
+          "negative_count": 5664,
+          "positive_rate_pct": 3.047,
+          "roc_auc": 0.7238,
+          "pr_auc": 0.0621,
+          "f1": 0.1038,
+          "precision": 0.0631,
+          "recall": 0.2921,
+          "brier_score": 0.0292,
+          "log_loss": 0.1303,
+          "decision_threshold": 0.05,
+          "confusion_matrix": {
+            "tn": 4892,
+            "fp": 772,
+            "fn": 126,
+            "tp": 52
+          }
+        },
+        {
+          "location_id": "London_UK",
+          "region": "Europe",
+          "rows": 5842,
+          "positive_count": 87,
+          "negative_count": 5755,
+          "positive_rate_pct": 1.489,
+          "roc_auc": 0.7188,
+          "pr_auc": 0.0396,
+          "f1": 0.0538,
+          "precision": 0.0505,
+          "recall": 0.0575,
+          "brier_score": 0.0146,
+          "log_loss": 0.0744,
+          "decision_threshold": 0.05,
+          "confusion_matrix": {
+            "tn": 5661,
+            "fp": 94,
+            "fn": 82,
+            "tp": 5
+          }
+        },
+        {
+          "location_id": "Manaus_BR",
+          "region": "South America",
+          "rows": 5842,
+          "positive_count": 196,
+          "negative_count": 5646,
+          "positive_rate_pct": 3.355,
+          "roc_auc": 0.7076,
+          "pr_auc": 0.0766,
+          "f1": 0.1103,
+          "precision": 0.0613,
+          "recall": 0.551,
+          "brier_score": 0.0321,
+          "log_loss": 0.1394,
+          "decision_threshold": 0.05,
+          "confusion_matrix": {
+            "tn": 3992,
+            "fp": 1654,
+            "fn": 88,
+            "tp": 108
+          }
+        },
+        {
+          "location_id": "NewYork_US",
+          "region": "North America",
+          "rows": 5842,
+          "positive_count": 110,
+          "negative_count": 5732,
+          "positive_rate_pct": 1.883,
+          "roc_auc": 0.6354,
+          "pr_auc": 0.0393,
+          "f1": 0.0735,
+          "precision": 0.0517,
+          "recall": 0.1273,
+          "brier_score": 0.0185,
+          "log_loss": 0.0944,
+          "decision_threshold": 0.05,
+          "confusion_matrix": {
+            "tn": 5475,
+            "fp": 257,
+            "fn": 96,
+            "tp": 14
+          }
+        },
+        {
+          "location_id": "Patna_IN",
+          "region": "South Asia",
+          "rows": 5842,
+          "positive_count": 92,
+          "negative_count": 5750,
+          "positive_rate_pct": 1.575,
+          "roc_auc": 0.9254,
+          "pr_auc": 0.1844,
+          "f1": 0.1968,
+          "precision": 0.1155,
+          "recall": 0.663,
+          "brier_score": 0.014,
+          "log_loss": 0.0591,
+          "decision_threshold": 0.05,
+          "confusion_matrix": {
+            "tn": 5283,
+            "fp": 467,
+            "fn": 31,
+            "tp": 61
+          }
+        }
+      ],
+      "calibration_curve_bins": [
+        {
+          "mean_predicted_prob": 0.0047,
+          "empirical_positive_rate": 0.0008
+        },
+        {
+          "mean_predicted_prob": 0.0051,
+          "empirical_positive_rate": 0.0015
+        },
+        {
+          "mean_predicted_prob": 0.0056,
+          "empirical_positive_rate": 0.0045
+        },
+        {
+          "mean_predicted_prob": 0.0064,
+          "empirical_positive_rate": 0.0098
+        },
+        {
+          "mean_predicted_prob": 0.0081,
+          "empirical_positive_rate": 0.0143
+        },
+        {
+          "mean_predicted_prob": 0.0123,
+          "empirical_positive_rate": 0.0208
+        },
+        {
+          "mean_predicted_prob": 0.0247,
+          "empirical_positive_rate": 0.0423
+        },
+        {
+          "mean_predicted_prob": 0.0763,
+          "empirical_positive_rate": 0.0917
+        }
+      ]
+    },
+    "heatwave": {
+      "selected_model": "HistGradientBoostingClassifier (Sigmoid Calibrated)",
+      "base_estimator_name": "HistGradientBoostingClassifier",
+      "decision_threshold": 0.2,
+      "horizon_label": "Next 24h (3-day persistence run)",
+      "label_definition_note": "Experimental meteorological persistence label (day t+1 inside >=3 consecutive hot days above DOY p90 Tmax & DOY p50 Tmin floors); not an official civil heatwave warning.",
+      "feature_count": 17,
+      "feature_names": [
+        "elevation_m",
+        "temp_max_c",
+        "temp_min_c",
+        "apparent_temp_max_c",
+        "temp_max_3d_mean_c",
+        "temp_max_anomaly_vs_train_c",
+        "rh_mean_pct",
+        "rh_min_pct",
+        "wind_speed_10m_max",
+        "pressure_msl_mean_hpa",
+        "precip_7d_sum_mm",
+        "hot_day_flag_obs",
+        "consecutive_hot_days_to_date",
+        "heat_tmax_threshold_c",
+        "heat_tmin_threshold_c",
+        "month_sin",
+        "month_cos"
+      ],
+      "feature_importances": {
+        "elevation_m": 0.0204,
+        "temp_max_c": 0.1432,
+        "temp_min_c": 0.0536,
+        "apparent_temp_max_c": 0.0902,
+        "temp_max_3d_mean_c": 0.0492,
+        "temp_max_anomaly_vs_train_c": 0.158,
+        "rh_mean_pct": 0.0385,
+        "rh_min_pct": 0.0024,
+        "wind_speed_10m_max": 0.0297,
+        "pressure_msl_mean_hpa": 0.015,
+        "precip_7d_sum_mm": 0.0171,
+        "hot_day_flag_obs": 0.2573,
+        "consecutive_hot_days_to_date": 0.0822,
+        "heat_tmax_threshold_c": 0.0111,
+        "heat_tmin_threshold_c": 0.0108,
+        "month_sin": 0.0073,
+        "month_cos": 0.0139
+      },
+      "candidate_comparison_on_val": [
+        {
+          "model_name": "LogisticRegression",
+          "val_pr_auc": 0.5959,
+          "val_roc_auc": 0.9618,
+          "val_brier_score": 0.0309,
+          "val_log_loss": 0.1043
+        },
+        {
+          "model_name": "RandomForestClassifier",
+          "val_pr_auc": 0.6286,
+          "val_roc_auc": 0.96,
+          "val_brier_score": 0.0303,
+          "val_log_loss": 0.106
+        },
+        {
+          "model_name": "HistGradientBoostingClassifier",
+          "val_pr_auc": 0.6376,
+          "val_roc_auc": 0.9597,
+          "val_brier_score": 0.0322,
+          "val_log_loss": 0.1067
+        }
+      ],
+      "split_metrics": {
+        "train": {
+          "rows": 127078,
+          "positive_count": 2742,
+          "negative_count": 124336,
+          "positive_rate_pct": 2.158,
+          "roc_auc": 0.9794,
+          "pr_auc": 0.5717,
+          "f1": 0.5708,
+          "precision": 0.492,
+          "recall": 0.6798,
+          "brier_score": 0.0137,
+          "log_loss": 0.0479,
+          "decision_threshold": 0.2,
+          "confusion_matrix": {
+            "tn": 122411,
+            "fp": 1925,
+            "fn": 878,
+            "tp": 1864
+          }
+        },
+        "val": {
+          "rows": 21141,
+          "positive_count": 1117,
+          "negative_count": 20024,
+          "positive_rate_pct": 5.284,
+          "roc_auc": 0.9597,
+          "pr_auc": 0.6376,
+          "f1": 0.6296,
+          "precision": 0.5826,
+          "recall": 0.6849,
+          "brier_score": 0.0322,
+          "log_loss": 0.1067,
+          "decision_threshold": 0.2,
+          "confusion_matrix": {
+            "tn": 19476,
+            "fp": 548,
+            "fn": 352,
+            "tp": 765
+          }
+        },
+        "test_temporal": {
+          "rows": 21199,
+          "positive_count": 1726,
+          "negative_count": 19473,
+          "positive_rate_pct": 8.142,
+          "roc_auc": 0.9545,
+          "pr_auc": 0.6766,
+          "f1": 0.6565,
+          "precision": 0.6204,
+          "recall": 0.697,
+          "brier_score": 0.0468,
+          "log_loss": 0.1514,
+          "decision_threshold": 0.2,
+          "confusion_matrix": {
+            "tn": 18737,
+            "fp": 736,
+            "fn": 523,
+            "tp": 1203
+          }
+        },
+        "test_geo_holdout_all": {
+          "rows": 35052,
+          "positive_count": 1268,
+          "negative_count": 33784,
+          "positive_rate_pct": 3.617,
+          "roc_auc": 0.9562,
+          "pr_auc": 0.5381,
+          "f1": 0.5714,
+          "precision": 0.4988,
+          "recall": 0.6688,
+          "brier_score": 0.0231,
+          "log_loss": 0.0814,
+          "decision_threshold": 0.2,
+          "confusion_matrix": {
+            "tn": 32932,
+            "fp": 852,
+            "fn": 420,
+            "tp": 848
+          }
+        },
+        "test_geo_holdout_recent": {
+          "rows": 4386,
+          "positive_count": 398,
+          "negative_count": 3988,
+          "positive_rate_pct": 9.074,
+          "roc_auc": 0.9315,
+          "pr_auc": 0.5882,
+          "f1": 0.6159,
+          "precision": 0.5622,
+          "recall": 0.6809,
+          "brier_score": 0.0553,
+          "log_loss": 0.1839,
+          "decision_threshold": 0.2,
+          "confusion_matrix": {
+            "tn": 3777,
+            "fp": 211,
+            "fn": 127,
+            "tp": 271
+          }
+        }
+      },
+      "geo_holdout_city_metrics": [
+        {
+          "location_id": "Bangkok_TH",
+          "region": "Southeast Asia",
+          "rows": 5842,
+          "positive_count": 327,
+          "negative_count": 5515,
+          "positive_rate_pct": 5.597,
+          "roc_auc": 0.9462,
+          "pr_auc": 0.5446,
+          "f1": 0.5718,
+          "precision": 0.4671,
+          "recall": 0.737,
+          "brier_score": 0.0346,
+          "log_loss": 0.1197,
+          "decision_threshold": 0.2,
+          "confusion_matrix": {
+            "tn": 5240,
+            "fp": 275,
+            "fn": 86,
+            "tp": 241
+          }
+        },
+        {
+          "location_id": "Brazzaville_CG",
+          "region": "Africa",
+          "rows": 5842,
+          "positive_count": 140,
+          "negative_count": 5702,
+          "positive_rate_pct": 2.396,
+          "roc_auc": 0.924,
+          "pr_auc": 0.4556,
+          "f1": 0.4615,
+          "precision": 0.3939,
+          "recall": 0.5571,
+          "brier_score": 0.0175,
+          "log_loss": 0.0694,
+          "decision_threshold": 0.2,
+          "confusion_matrix": {
+            "tn": 5582,
+            "fp": 120,
+            "fn": 62,
+            "tp": 78
+          }
+        },
+        {
+          "location_id": "London_UK",
+          "region": "Europe",
+          "rows": 5842,
+          "positive_count": 56,
+          "negative_count": 5786,
+          "positive_rate_pct": 0.959,
+          "roc_auc": 0.9946,
+          "pr_auc": 0.5935,
+          "f1": 0.6349,
+          "precision": 0.5714,
+          "recall": 0.7143,
+          "brier_score": 0.006,
+          "log_loss": 0.0191,
+          "decision_threshold": 0.2,
+          "confusion_matrix": {
+            "tn": 5756,
+            "fp": 30,
+            "fn": 16,
+            "tp": 40
+          }
+        },
+        {
+          "location_id": "Manaus_BR",
+          "region": "South America",
+          "rows": 5842,
+          "positive_count": 414,
+          "negative_count": 5428,
+          "positive_rate_pct": 7.087,
+          "roc_auc": 0.9328,
+          "pr_auc": 0.6159,
+          "f1": 0.6009,
+          "precision": 0.5607,
+          "recall": 0.6473,
+          "brier_score": 0.044,
+          "log_loss": 0.1512,
+          "decision_threshold": 0.2,
+          "confusion_matrix": {
+            "tn": 5218,
+            "fp": 210,
+            "fn": 146,
+            "tp": 268
+          }
+        },
+        {
+          "location_id": "NewYork_US",
+          "region": "North America",
+          "rows": 5842,
+          "positive_count": 92,
+          "negative_count": 5750,
+          "positive_rate_pct": 1.575,
+          "roc_auc": 0.9672,
+          "pr_auc": 0.4215,
+          "f1": 0.4615,
+          "precision": 0.3803,
+          "recall": 0.587,
+          "brier_score": 0.0114,
+          "log_loss": 0.0429,
+          "decision_threshold": 0.2,
+          "confusion_matrix": {
+            "tn": 5662,
+            "fp": 88,
+            "fn": 38,
+            "tp": 54
+          }
+        },
+        {
+          "location_id": "Patna_IN",
+          "region": "South Asia",
+          "rows": 5842,
+          "positive_count": 239,
+          "negative_count": 5603,
+          "positive_rate_pct": 4.091,
+          "roc_auc": 0.9626,
+          "pr_auc": 0.6028,
+          "f1": 0.6243,
+          "precision": 0.5642,
+          "recall": 0.6987,
+          "brier_score": 0.0252,
+          "log_loss": 0.086,
+          "decision_threshold": 0.2,
+          "confusion_matrix": {
+            "tn": 5474,
+            "fp": 129,
+            "fn": 72,
+            "tp": 167
+          }
+        }
+      ],
+      "calibration_curve_bins": [
+        {
+          "mean_predicted_prob": 0.0004,
+          "empirical_positive_rate": 0.0
+        },
+        {
+          "mean_predicted_prob": 0.0004,
+          "empirical_positive_rate": 0.0004
+        },
+        {
+          "mean_predicted_prob": 0.0005,
+          "empirical_positive_rate": 0.0004
+        },
+        {
+          "mean_predicted_prob": 0.0012,
+          "empirical_positive_rate": 0.0015
+        },
+        {
+          "mean_predicted_prob": 0.0034,
+          "empirical_positive_rate": 0.0087
+        },
+        {
+          "mean_predicted_prob": 0.0131,
+          "empirical_positive_rate": 0.0245
+        },
+        {
+          "mean_predicted_prob": 0.055,
+          "empirical_positive_rate": 0.0891
+        },
+        {
+          "mean_predicted_prob": 0.3143,
+          "empirical_positive_rate": 0.5268
+        }
+      ]
+    }
+  },
+  "ghcn_cross_validation": {
+    "description": "Comparison between Open-Meteo ERA5 reanalysis grid values and physical NOAA GHCN-Daily gauges.",
+    "stations": {
+      "Patna_IN": {
+        "matched_days_total": 5844,
+        "valid_tmax_pairs": 1937,
+        "valid_tmin_pairs": 3418,
+        "valid_prcp_pairs": 1396,
+        "tmax_mae_c": 1.653,
+        "tmin_mae_c": 1.147,
+        "prcp_mae_mm": 9.493
+      },
+      "Dhaka_BD": {
+        "matched_days_total": 5844,
+        "valid_tmax_pairs": 2978,
+        "valid_tmin_pairs": 2332,
+        "valid_prcp_pairs": 3810,
+        "tmax_mae_c": 1.775,
+        "tmin_mae_c": 1.507,
+        "prcp_mae_mm": 5.685
+      },
+      "Bangkok_TH": {
+        "matched_days_total": 5844,
+        "valid_tmax_pairs": 4726,
+        "valid_tmin_pairs": 4442,
+        "valid_prcp_pairs": 2554,
+        "tmax_mae_c": 2.164,
+        "tmin_mae_c": 1.401,
+        "prcp_mae_mm": 10.141
+      },
+      "Tokyo_JP": {
+        "matched_days_total": 5844,
+        "valid_tmax_pairs": 2923,
+        "valid_tmin_pairs": 3329,
+        "valid_prcp_pairs": 5624,
+        "tmax_mae_c": 1.732,
+        "tmin_mae_c": 1.42,
+        "prcp_mae_mm": 6.277
+      },
+      "Seoul_KR": {
+        "matched_days_total": 5844,
+        "valid_tmax_pairs": 2684,
+        "valid_tmin_pairs": 3304,
+        "valid_prcp_pairs": 1694,
+        "tmax_mae_c": 1.51,
+        "tmin_mae_c": 1.383,
+        "prcp_mae_mm": 9.819
+      },
+      "Nairobi_KE": {
+        "matched_days_total": 5844,
+        "valid_tmax_pairs": 829,
+        "valid_tmin_pairs": 1437,
+        "valid_prcp_pairs": 593,
+        "tmax_mae_c": 1.165,
+        "tmin_mae_c": 0.977,
+        "prcp_mae_mm": 7.741
+      },
+      "London_UK": {
+        "matched_days_total": 5844,
+        "valid_tmax_pairs": 3016,
+        "valid_tmin_pairs": 2596,
+        "valid_prcp_pairs": 5453,
+        "tmax_mae_c": 1.614,
+        "tmin_mae_c": 0.918,
+        "prcp_mae_mm": 2.03
+      },
+      "Paris_FR": {
+        "matched_days_total": 5844,
+        "valid_tmax_pairs": 5258,
+        "valid_tmin_pairs": 4473,
+        "valid_prcp_pairs": 5403,
+        "tmax_mae_c": 1.412,
+        "tmin_mae_c": 1.652,
+        "prcp_mae_mm": 2.22
+      },
+      "Seville_ES": {
+        "matched_days_total": 5844,
+        "valid_tmax_pairs": 5815,
+        "valid_tmin_pairs": 5813,
+        "valid_prcp_pairs": 5600,
+        "tmax_mae_c": 1.043,
+        "tmin_mae_c": 1.155,
+        "prcp_mae_mm": 1.149
+      },
+      "NewYork_US": {
+        "matched_days_total": 5844,
+        "valid_tmax_pairs": 5844,
+        "valid_tmin_pairs": 5844,
+        "valid_prcp_pairs": 5844,
+        "tmax_mae_c": 1.263,
+        "tmin_mae_c": 1.974,
+        "prcp_mae_mm": 2.661
+      },
+      "Phoenix_US": {
+        "matched_days_total": 5844,
+        "valid_tmax_pairs": 5844,
+        "valid_tmin_pairs": 5844,
+        "valid_prcp_pairs": 5844,
+        "tmax_mae_c": 1.27,
+        "tmin_mae_c": 2.042,
+        "prcp_mae_mm": 0.687
+      },
+      "Houston_US": {
+        "matched_days_total": 5844,
+        "valid_tmax_pairs": 5842,
+        "valid_tmin_pairs": 5843,
+        "valid_prcp_pairs": 5843,
+        "tmax_mae_c": 1.585,
+        "tmin_mae_c": 1.197,
+        "prcp_mae_mm": 3.995
+      },
+      "Rosario_AR": {
+        "matched_days_total": 5844,
+        "valid_tmax_pairs": 2607,
+        "valid_tmin_pairs": 4409,
+        "valid_prcp_pairs": 1621,
+        "tmax_mae_c": 3.193,
+        "tmin_mae_c": 2.178,
+        "prcp_mae_mm": 7.099
+      },
+      "Brisbane_AU": {
+        "matched_days_total": 5844,
+        "valid_tmax_pairs": 5813,
+        "valid_tmin_pairs": 5822,
+        "valid_prcp_pairs": 5770,
+        "tmax_mae_c": 1.473,
+        "tmin_mae_c": 1.559,
+        "prcp_mae_mm": 4.176
+      }
+    }
+  },
+  "limitations_and_disclosures": [
+    "Flood risk targets are GloFAS discharge percentile + rainfall/soil-moisture hydrological proxy labels, not verified flood insurance or disaster loss claims.",
+    "Heatwave targets use experimental seasonal DOY p90/p50 thresholds and >=3-day runs rather than civil health heat warnings.",
+    "ERA5/GloFAS grid resolution (~9-25 km) smooths localized urban convective extremes relative to point rain gauges (see GHCN MAE diagnostics).",
+    "6 geographic holdout cities (Patna, Bangkok, Brazzaville, London, New York, Manaus) were strictly excluded from training and threshold selection."
+  ]
+}

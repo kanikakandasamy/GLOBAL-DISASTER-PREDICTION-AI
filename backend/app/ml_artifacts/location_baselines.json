@@ -1,0 +1,2595 @@
+{
+  "baseline_period": "2010-2021",
+  "locations": {
+    "Bamako_ML": {
+      "location_id": "Bamako_ML",
+      "latitude": 12.6392,
+      "longitude": -8.0029,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 34.08,
+      "train_tmax_p90_c": 41.2,
+      "train_tmin_p50_c": 22.9,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 32.93,
+          "p90_tmax_c": 35.53,
+          "p50_tmin_c": 18.35
+        },
+        "2": {
+          "mean_tmax_c": 35.49,
+          "p90_tmax_c": 38.4,
+          "p50_tmin_c": 20.86
+        },
+        "3": {
+          "mean_tmax_c": 38.25,
+          "p90_tmax_c": 40.11,
+          "p50_tmin_c": 24.24
+        },
+        "4": {
+          "mean_tmax_c": 39.39,
+          "p90_tmax_c": 41.14,
+          "p50_tmin_c": 26.66
+        },
+        "5": {
+          "mean_tmax_c": 38.1,
+          "p90_tmax_c": 40.36,
+          "p50_tmin_c": 26.89
+        },
+        "6": {
+          "mean_tmax_c": 34.81,
+          "p90_tmax_c": 37.99,
+          "p50_tmin_c": 25.15
+        },
+        "7": {
+          "mean_tmax_c": 30.46,
+          "p90_tmax_c": 33.05,
+          "p50_tmin_c": 23.35
+        },
+        "8": {
+          "mean_tmax_c": 29.04,
+          "p90_tmax_c": 30.88,
+          "p50_tmin_c": 22.61
+        },
+        "9": {
+          "mean_tmax_c": 30.13,
+          "p90_tmax_c": 32.08,
+          "p50_tmin_c": 22.73
+        },
+        "10": {
+          "mean_tmax_c": 32.72,
+          "p90_tmax_c": 34.98,
+          "p50_tmin_c": 23.2
+        },
+        "11": {
+          "mean_tmax_c": 34.81,
+          "p90_tmax_c": 36.12,
+          "p50_tmin_c": 21.61
+        },
+        "12": {
+          "mean_tmax_c": 33.06,
+          "p90_tmax_c": 35.55,
+          "p50_tmin_c": 18.95
+        }
+      }
+    },
+    "Bangkok_TH": {
+      "location_id": "Bangkok_TH",
+      "latitude": 13.7563,
+      "longitude": 100.5018,
+      "geo_holdout": true,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 31.91,
+      "train_tmax_p90_c": 37.3,
+      "train_tmin_p50_c": 25.1,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 30.67,
+          "p90_tmax_c": 32.9,
+          "p50_tmin_c": 21.99
+        },
+        "2": {
+          "mean_tmax_c": 32.19,
+          "p90_tmax_c": 33.92,
+          "p50_tmin_c": 23.72
+        },
+        "3": {
+          "mean_tmax_c": 33.38,
+          "p90_tmax_c": 35.42,
+          "p50_tmin_c": 25.72
+        },
+        "4": {
+          "mean_tmax_c": 34.31,
+          "p90_tmax_c": 36.93,
+          "p50_tmin_c": 26.68
+        },
+        "5": {
+          "mean_tmax_c": 33.96,
+          "p90_tmax_c": 36.61,
+          "p50_tmin_c": 26.84
+        },
+        "6": {
+          "mean_tmax_c": 32.54,
+          "p90_tmax_c": 35.06,
+          "p50_tmin_c": 26.1
+        },
+        "7": {
+          "mean_tmax_c": 31.61,
+          "p90_tmax_c": 33.61,
+          "p50_tmin_c": 25.53
+        },
+        "8": {
+          "mean_tmax_c": 31.29,
+          "p90_tmax_c": 33.11,
+          "p50_tmin_c": 25.29
+        },
+        "9": {
+          "mean_tmax_c": 30.86,
+          "p90_tmax_c": 32.5,
+          "p50_tmin_c": 24.91
+        },
+        "10": {
+          "mean_tmax_c": 30.53,
+          "p90_tmax_c": 32.06,
+          "p50_tmin_c": 24.29
+        },
+        "11": {
+          "mean_tmax_c": 31.17,
+          "p90_tmax_c": 32.66,
+          "p50_tmin_c": 23.79
+        },
+        "12": {
+          "mean_tmax_c": 30.52,
+          "p90_tmax_c": 32.94,
+          "p50_tmin_c": 22.22
+        }
+      }
+    },
+    "Bogota_CO": {
+      "location_id": "Bogota_CO",
+      "latitude": 4.711,
+      "longitude": -74.0721,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 18.99,
+      "train_tmax_p90_c": 28.0,
+      "train_tmin_p50_c": 12.0,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 19.42,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 19.63,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 19.2,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "4": {
+          "mean_tmax_c": 18.69,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "5": {
+          "mean_tmax_c": 18.44,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "6": {
+          "mean_tmax_c": 18.35,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "7": {
+          "mean_tmax_c": 18.28,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "8": {
+          "mean_tmax_c": 19.06,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "9": {
+          "mean_tmax_c": 19.78,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "10": {
+          "mean_tmax_c": 19.14,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "11": {
+          "mean_tmax_c": 18.88,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "12": {
+          "mean_tmax_c": 19.03,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    },
+    "Brazzaville_CG": {
+      "location_id": "Brazzaville_CG",
+      "latitude": -4.2634,
+      "longitude": 15.2429,
+      "geo_holdout": true,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 30.22,
+      "train_tmax_p90_c": 33.5,
+      "train_tmin_p50_c": 22.3,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 29.68,
+          "p90_tmax_c": 31.26,
+          "p50_tmin_c": 22.42
+        },
+        "2": {
+          "mean_tmax_c": 30.55,
+          "p90_tmax_c": 32.44,
+          "p50_tmin_c": 22.62
+        },
+        "3": {
+          "mean_tmax_c": 30.84,
+          "p90_tmax_c": 32.71,
+          "p50_tmin_c": 22.83
+        },
+        "4": {
+          "mean_tmax_c": 30.41,
+          "p90_tmax_c": 32.07,
+          "p50_tmin_c": 22.82
+        },
+        "5": {
+          "mean_tmax_c": 30.2,
+          "p90_tmax_c": 31.78,
+          "p50_tmin_c": 22.44
+        },
+        "6": {
+          "mean_tmax_c": 29.96,
+          "p90_tmax_c": 31.67,
+          "p50_tmin_c": 20.71
+        },
+        "7": {
+          "mean_tmax_c": 29.84,
+          "p90_tmax_c": 31.52,
+          "p50_tmin_c": 19.71
+        },
+        "8": {
+          "mean_tmax_c": 30.3,
+          "p90_tmax_c": 32.29,
+          "p50_tmin_c": 20.48
+        },
+        "9": {
+          "mean_tmax_c": 31.33,
+          "p90_tmax_c": 33.16,
+          "p50_tmin_c": 21.84
+        },
+        "10": {
+          "mean_tmax_c": 30.96,
+          "p90_tmax_c": 32.97,
+          "p50_tmin_c": 22.42
+        },
+        "11": {
+          "mean_tmax_c": 29.51,
+          "p90_tmax_c": 31.26,
+          "p50_tmin_c": 22.23
+        },
+        "12": {
+          "mean_tmax_c": 29.16,
+          "p90_tmax_c": 30.7,
+          "p50_tmin_c": 22.2
+        }
+      }
+    },
+    "Brisbane_AU": {
+      "location_id": "Brisbane_AU",
+      "latitude": -27.4705,
+      "longitude": 153.026,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 25.31,
+      "train_tmax_p90_c": 33.19,
+      "train_tmin_p50_c": 16.5,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 29.3,
+          "p90_tmax_c": 32.84,
+          "p50_tmin_c": 21.17
+        },
+        "2": {
+          "mean_tmax_c": 28.71,
+          "p90_tmax_c": 32.52,
+          "p50_tmin_c": 21.08
+        },
+        "3": {
+          "mean_tmax_c": 27.47,
+          "p90_tmax_c": 30.58,
+          "p50_tmin_c": 19.99
+        },
+        "4": {
+          "mean_tmax_c": 25.33,
+          "p90_tmax_c": 28.45,
+          "p50_tmin_c": 16.92
+        },
+        "5": {
+          "mean_tmax_c": 22.81,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 13.64
+        },
+        "6": {
+          "mean_tmax_c": 20.41,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.15
+        },
+        "7": {
+          "mean_tmax_c": 20.49,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "8": {
+          "mean_tmax_c": 21.97,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "9": {
+          "mean_tmax_c": 24.5,
+          "p90_tmax_c": 28.86,
+          "p50_tmin_c": 13.33
+        },
+        "10": {
+          "mean_tmax_c": 26.15,
+          "p90_tmax_c": 30.31,
+          "p50_tmin_c": 16.26
+        },
+        "11": {
+          "mean_tmax_c": 28.01,
+          "p90_tmax_c": 32.49,
+          "p50_tmin_c": 18.54
+        },
+        "12": {
+          "mean_tmax_c": 28.74,
+          "p90_tmax_c": 32.71,
+          "p50_tmin_c": 20.16
+        }
+      }
+    },
+    "Budapest_HU": {
+      "location_id": "Budapest_HU",
+      "latitude": 47.4979,
+      "longitude": 19.0402,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 16.19,
+      "train_tmax_p90_c": 33.3,
+      "train_tmin_p50_c": 12.0,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 3.45,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 6.14,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 11.5,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "4": {
+          "mean_tmax_c": 17.35,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "5": {
+          "mean_tmax_c": 20.93,
+          "p90_tmax_c": 28.01,
+          "p50_tmin_c": 12.17
+        },
+        "6": {
+          "mean_tmax_c": 25.7,
+          "p90_tmax_c": 30.82,
+          "p50_tmin_c": 15.59
+        },
+        "7": {
+          "mean_tmax_c": 27.78,
+          "p90_tmax_c": 32.84,
+          "p50_tmin_c": 17.75
+        },
+        "8": {
+          "mean_tmax_c": 27.6,
+          "p90_tmax_c": 32.75,
+          "p50_tmin_c": 17.16
+        },
+        "9": {
+          "mean_tmax_c": 22.38,
+          "p90_tmax_c": 28.95,
+          "p50_tmin_c": 13.27
+        },
+        "10": {
+          "mean_tmax_c": 15.98,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "11": {
+          "mean_tmax_c": 10.17,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "12": {
+          "mean_tmax_c": 4.75,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    },
+    "Dhaka_BD": {
+      "location_id": "Dhaka_BD",
+      "latitude": 23.8103,
+      "longitude": 90.4125,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 29.71,
+      "train_tmax_p90_c": 36.39,
+      "train_tmin_p50_c": 23.7,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 24.05,
+          "p90_tmax_c": 28.01,
+          "p50_tmin_c": 12.43
+        },
+        "2": {
+          "mean_tmax_c": 27.58,
+          "p90_tmax_c": 30.46,
+          "p50_tmin_c": 15.05
+        },
+        "3": {
+          "mean_tmax_c": 31.73,
+          "p90_tmax_c": 34.54,
+          "p50_tmin_c": 20.06
+        },
+        "4": {
+          "mean_tmax_c": 32.97,
+          "p90_tmax_c": 36.1,
+          "p50_tmin_c": 23.41
+        },
+        "5": {
+          "mean_tmax_c": 32.19,
+          "p90_tmax_c": 35.14,
+          "p50_tmin_c": 25.16
+        },
+        "6": {
+          "mean_tmax_c": 31.45,
+          "p90_tmax_c": 33.56,
+          "p50_tmin_c": 25.9
+        },
+        "7": {
+          "mean_tmax_c": 30.79,
+          "p90_tmax_c": 32.58,
+          "p50_tmin_c": 25.8
+        },
+        "8": {
+          "mean_tmax_c": 30.94,
+          "p90_tmax_c": 32.47,
+          "p50_tmin_c": 25.6
+        },
+        "9": {
+          "mean_tmax_c": 31.1,
+          "p90_tmax_c": 32.72,
+          "p50_tmin_c": 25.35
+        },
+        "10": {
+          "mean_tmax_c": 30.43,
+          "p90_tmax_c": 32.27,
+          "p50_tmin_c": 23.2
+        },
+        "11": {
+          "mean_tmax_c": 28.33,
+          "p90_tmax_c": 30.1,
+          "p50_tmin_c": 18.04
+        },
+        "12": {
+          "mean_tmax_c": 24.98,
+          "p90_tmax_c": 28.1,
+          "p50_tmin_c": 14.14
+        }
+      }
+    },
+    "Durban_ZA": {
+      "location_id": "Durban_ZA",
+      "latitude": -29.8587,
+      "longitude": 31.0218,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 24.54,
+      "train_tmax_p90_c": 30.5,
+      "train_tmin_p50_c": 17.6,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 27.35,
+          "p90_tmax_c": 30.41,
+          "p50_tmin_c": 21.49
+        },
+        "2": {
+          "mean_tmax_c": 27.63,
+          "p90_tmax_c": 30.4,
+          "p50_tmin_c": 21.82
+        },
+        "3": {
+          "mean_tmax_c": 27.1,
+          "p90_tmax_c": 29.83,
+          "p50_tmin_c": 20.93
+        },
+        "4": {
+          "mean_tmax_c": 25.08,
+          "p90_tmax_c": 28.47,
+          "p50_tmin_c": 18.47
+        },
+        "5": {
+          "mean_tmax_c": 24.06,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 16.19
+        },
+        "6": {
+          "mean_tmax_c": 22.62,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 13.9
+        },
+        "7": {
+          "mean_tmax_c": 21.83,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 13.27
+        },
+        "8": {
+          "mean_tmax_c": 22.41,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 13.95
+        },
+        "9": {
+          "mean_tmax_c": 22.95,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 15.75
+        },
+        "10": {
+          "mean_tmax_c": 23.31,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 16.95
+        },
+        "11": {
+          "mean_tmax_c": 24.3,
+          "p90_tmax_c": 28.14,
+          "p50_tmin_c": 18.51
+        },
+        "12": {
+          "mean_tmax_c": 25.98,
+          "p90_tmax_c": 29.37,
+          "p50_tmin_c": 20.22
+        }
+      }
+    },
+    "Frankfurt_DE": {
+      "location_id": "Frankfurt_DE",
+      "latitude": 50.1109,
+      "longitude": 8.6821,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 15.08,
+      "train_tmax_p90_c": 32.0,
+      "train_tmin_p50_c": 12.0,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 4.68,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 6.19,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 10.77,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "4": {
+          "mean_tmax_c": 15.65,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "5": {
+          "mean_tmax_c": 18.8,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "6": {
+          "mean_tmax_c": 23.45,
+          "p90_tmax_c": 29.42,
+          "p50_tmin_c": 13.3
+        },
+        "7": {
+          "mean_tmax_c": 25.36,
+          "p90_tmax_c": 31.13,
+          "p50_tmin_c": 15.2
+        },
+        "8": {
+          "mean_tmax_c": 24.86,
+          "p90_tmax_c": 30.84,
+          "p50_tmin_c": 14.66
+        },
+        "9": {
+          "mean_tmax_c": 20.73,
+          "p90_tmax_c": 28.31,
+          "p50_tmin_c": 12.29
+        },
+        "10": {
+          "mean_tmax_c": 14.99,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "11": {
+          "mean_tmax_c": 9.08,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "12": {
+          "mean_tmax_c": 5.89,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    },
+    "Guwahati_IN": {
+      "location_id": "Guwahati_IN",
+      "latitude": 26.1445,
+      "longitude": 91.7362,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 28.51,
+      "train_tmax_p90_c": 34.2,
+      "train_tmin_p50_c": 21.0,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 22.81,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.01
+        },
+        "2": {
+          "mean_tmax_c": 25.7,
+          "p90_tmax_c": 28.8,
+          "p50_tmin_c": 13.78
+        },
+        "3": {
+          "mean_tmax_c": 29.69,
+          "p90_tmax_c": 32.95,
+          "p50_tmin_c": 17.51
+        },
+        "4": {
+          "mean_tmax_c": 30.36,
+          "p90_tmax_c": 33.89,
+          "p50_tmin_c": 20.68
+        },
+        "5": {
+          "mean_tmax_c": 30.15,
+          "p90_tmax_c": 32.88,
+          "p50_tmin_c": 22.95
+        },
+        "6": {
+          "mean_tmax_c": 30.63,
+          "p90_tmax_c": 32.64,
+          "p50_tmin_c": 25.12
+        },
+        "7": {
+          "mean_tmax_c": 30.63,
+          "p90_tmax_c": 32.77,
+          "p50_tmin_c": 25.6
+        },
+        "8": {
+          "mean_tmax_c": 31.07,
+          "p90_tmax_c": 33.01,
+          "p50_tmin_c": 25.5
+        },
+        "9": {
+          "mean_tmax_c": 30.46,
+          "p90_tmax_c": 32.55,
+          "p50_tmin_c": 24.72
+        },
+        "10": {
+          "mean_tmax_c": 29.5,
+          "p90_tmax_c": 31.5,
+          "p50_tmin_c": 21.61
+        },
+        "11": {
+          "mean_tmax_c": 27.05,
+          "p90_tmax_c": 28.97,
+          "p50_tmin_c": 16.86
+        },
+        "12": {
+          "mean_tmax_c": 23.99,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 13.3
+        }
+      }
+    },
+    "Hanoi_VN": {
+      "location_id": "Hanoi_VN",
+      "latitude": 21.0285,
+      "longitude": 105.8542,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 27.27,
+      "train_tmax_p90_c": 36.09,
+      "train_tmin_p50_c": 21.8,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 19.4,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 13.32
+        },
+        "2": {
+          "mean_tmax_c": 21.94,
+          "p90_tmax_c": 28.57,
+          "p50_tmin_c": 15.16
+        },
+        "3": {
+          "mean_tmax_c": 24.73,
+          "p90_tmax_c": 30.33,
+          "p50_tmin_c": 18.51
+        },
+        "4": {
+          "mean_tmax_c": 28.34,
+          "p90_tmax_c": 33.41,
+          "p50_tmin_c": 21.95
+        },
+        "5": {
+          "mean_tmax_c": 31.72,
+          "p90_tmax_c": 35.63,
+          "p50_tmin_c": 25.09
+        },
+        "6": {
+          "mean_tmax_c": 33.07,
+          "p90_tmax_c": 36.0,
+          "p50_tmin_c": 26.25
+        },
+        "7": {
+          "mean_tmax_c": 32.36,
+          "p90_tmax_c": 35.37,
+          "p50_tmin_c": 25.89
+        },
+        "8": {
+          "mean_tmax_c": 31.41,
+          "p90_tmax_c": 34.04,
+          "p50_tmin_c": 25.31
+        },
+        "9": {
+          "mean_tmax_c": 30.37,
+          "p90_tmax_c": 32.67,
+          "p50_tmin_c": 24.43
+        },
+        "10": {
+          "mean_tmax_c": 27.92,
+          "p90_tmax_c": 31.04,
+          "p50_tmin_c": 21.6
+        },
+        "11": {
+          "mean_tmax_c": 25.16,
+          "p90_tmax_c": 28.96,
+          "p50_tmin_c": 18.31
+        },
+        "12": {
+          "mean_tmax_c": 20.61,
+          "p90_tmax_c": 28.01,
+          "p50_tmin_c": 14.15
+        }
+      }
+    },
+    "Houston_US": {
+      "location_id": "Houston_US",
+      "latitude": 29.7604,
+      "longitude": -95.3698,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 25.96,
+      "train_tmax_p90_c": 37.0,
+      "train_tmin_p50_c": 17.3,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 17.02,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 19.06,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 22.68,
+          "p90_tmax_c": 28.01,
+          "p50_tmin_c": 13.85
+        },
+        "4": {
+          "mean_tmax_c": 25.76,
+          "p90_tmax_c": 29.18,
+          "p50_tmin_c": 16.82
+        },
+        "5": {
+          "mean_tmax_c": 28.95,
+          "p90_tmax_c": 32.31,
+          "p50_tmin_c": 20.82
+        },
+        "6": {
+          "mean_tmax_c": 31.96,
+          "p90_tmax_c": 34.81,
+          "p50_tmin_c": 23.71
+        },
+        "7": {
+          "mean_tmax_c": 32.64,
+          "p90_tmax_c": 35.74,
+          "p50_tmin_c": 24.53
+        },
+        "8": {
+          "mean_tmax_c": 33.57,
+          "p90_tmax_c": 36.66,
+          "p50_tmin_c": 24.85
+        },
+        "9": {
+          "mean_tmax_c": 31.0,
+          "p90_tmax_c": 34.34,
+          "p50_tmin_c": 23.27
+        },
+        "10": {
+          "mean_tmax_c": 27.42,
+          "p90_tmax_c": 30.81,
+          "p50_tmin_c": 18.57
+        },
+        "11": {
+          "mean_tmax_c": 22.1,
+          "p90_tmax_c": 28.23,
+          "p50_tmin_c": 13.06
+        },
+        "12": {
+          "mean_tmax_c": 18.92,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    },
+    "Jakarta_ID": {
+      "location_id": "Jakarta_ID",
+      "latitude": -6.2088,
+      "longitude": 106.8456,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 30.35,
+      "train_tmax_p90_c": 33.8,
+      "train_tmin_p50_c": 23.75,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 28.77,
+          "p90_tmax_c": 30.49,
+          "p50_tmin_c": 23.66
+        },
+        "2": {
+          "mean_tmax_c": 28.93,
+          "p90_tmax_c": 30.42,
+          "p50_tmin_c": 23.52
+        },
+        "3": {
+          "mean_tmax_c": 29.8,
+          "p90_tmax_c": 31.28,
+          "p50_tmin_c": 23.74
+        },
+        "4": {
+          "mean_tmax_c": 30.17,
+          "p90_tmax_c": 31.6,
+          "p50_tmin_c": 23.84
+        },
+        "5": {
+          "mean_tmax_c": 30.49,
+          "p90_tmax_c": 31.94,
+          "p50_tmin_c": 23.89
+        },
+        "6": {
+          "mean_tmax_c": 30.43,
+          "p90_tmax_c": 32.1,
+          "p50_tmin_c": 23.52
+        },
+        "7": {
+          "mean_tmax_c": 30.59,
+          "p90_tmax_c": 32.68,
+          "p50_tmin_c": 23.17
+        },
+        "8": {
+          "mean_tmax_c": 31.31,
+          "p90_tmax_c": 33.35,
+          "p50_tmin_c": 23.33
+        },
+        "9": {
+          "mean_tmax_c": 31.75,
+          "p90_tmax_c": 33.8,
+          "p50_tmin_c": 23.58
+        },
+        "10": {
+          "mean_tmax_c": 31.66,
+          "p90_tmax_c": 33.53,
+          "p50_tmin_c": 23.94
+        },
+        "11": {
+          "mean_tmax_c": 30.61,
+          "p90_tmax_c": 32.5,
+          "p50_tmin_c": 23.92
+        },
+        "12": {
+          "mean_tmax_c": 29.61,
+          "p90_tmax_c": 31.62,
+          "p50_tmin_c": 23.82
+        }
+      }
+    },
+    "Kampala_UG": {
+      "location_id": "Kampala_UG",
+      "latitude": 0.3476,
+      "longitude": 32.5825,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 25.19,
+      "train_tmax_p90_c": 29.4,
+      "train_tmin_p50_c": 18.1,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 26.5,
+          "p90_tmax_c": 28.86,
+          "p50_tmin_c": 18.25
+        },
+        "2": {
+          "mean_tmax_c": 26.94,
+          "p90_tmax_c": 29.14,
+          "p50_tmin_c": 18.87
+        },
+        "3": {
+          "mean_tmax_c": 26.09,
+          "p90_tmax_c": 28.4,
+          "p50_tmin_c": 19.01
+        },
+        "4": {
+          "mean_tmax_c": 24.64,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 18.91
+        },
+        "5": {
+          "mean_tmax_c": 24.26,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 18.35
+        },
+        "6": {
+          "mean_tmax_c": 24.28,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 17.71
+        },
+        "7": {
+          "mean_tmax_c": 24.4,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 17.46
+        },
+        "8": {
+          "mean_tmax_c": 24.84,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 17.59
+        },
+        "9": {
+          "mean_tmax_c": 25.22,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 17.87
+        },
+        "10": {
+          "mean_tmax_c": 25.11,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 18.18
+        },
+        "11": {
+          "mean_tmax_c": 24.89,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 18.06
+        },
+        "12": {
+          "mean_tmax_c": 25.2,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 18.0
+        }
+      }
+    },
+    "Khartoum_SD": {
+      "location_id": "Khartoum_SD",
+      "latitude": 15.5007,
+      "longitude": 32.5599,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 36.82,
+      "train_tmax_p90_c": 43.39,
+      "train_tmin_p50_c": 25.2,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 30.73,
+          "p90_tmax_c": 35.62,
+          "p50_tmin_c": 16.41
+        },
+        "2": {
+          "mean_tmax_c": 33.49,
+          "p90_tmax_c": 38.32,
+          "p50_tmin_c": 18.69
+        },
+        "3": {
+          "mean_tmax_c": 36.88,
+          "p90_tmax_c": 41.1,
+          "p50_tmin_c": 21.12
+        },
+        "4": {
+          "mean_tmax_c": 39.41,
+          "p90_tmax_c": 42.32,
+          "p50_tmin_c": 23.9
+        },
+        "5": {
+          "mean_tmax_c": 40.97,
+          "p90_tmax_c": 43.28,
+          "p50_tmin_c": 27.29
+        },
+        "6": {
+          "mean_tmax_c": 40.65,
+          "p90_tmax_c": 42.47,
+          "p50_tmin_c": 28.01
+        },
+        "7": {
+          "mean_tmax_c": 38.31,
+          "p90_tmax_c": 40.93,
+          "p50_tmin_c": 27.37
+        },
+        "8": {
+          "mean_tmax_c": 36.79,
+          "p90_tmax_c": 39.97,
+          "p50_tmin_c": 26.48
+        },
+        "9": {
+          "mean_tmax_c": 39.04,
+          "p90_tmax_c": 40.8,
+          "p50_tmin_c": 27.09
+        },
+        "10": {
+          "mean_tmax_c": 38.81,
+          "p90_tmax_c": 40.62,
+          "p50_tmin_c": 26.11
+        },
+        "11": {
+          "mean_tmax_c": 35.03,
+          "p90_tmax_c": 38.13,
+          "p50_tmin_c": 21.68
+        },
+        "12": {
+          "mean_tmax_c": 31.63,
+          "p90_tmax_c": 35.11,
+          "p50_tmin_c": 17.97
+        }
+      }
+    },
+    "Kolkata_IN": {
+      "location_id": "Kolkata_IN",
+      "latitude": 22.5726,
+      "longitude": 88.3639,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 30.68,
+      "train_tmax_p90_c": 38.69,
+      "train_tmin_p50_c": 24.7,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 24.92,
+          "p90_tmax_c": 28.3,
+          "p50_tmin_c": 12.71
+        },
+        "2": {
+          "mean_tmax_c": 28.96,
+          "p90_tmax_c": 32.26,
+          "p50_tmin_c": 16.25
+        },
+        "3": {
+          "mean_tmax_c": 33.33,
+          "p90_tmax_c": 36.26,
+          "p50_tmin_c": 21.6
+        },
+        "4": {
+          "mean_tmax_c": 35.49,
+          "p90_tmax_c": 38.35,
+          "p50_tmin_c": 25.29
+        },
+        "5": {
+          "mean_tmax_c": 34.95,
+          "p90_tmax_c": 38.22,
+          "p50_tmin_c": 27.12
+        },
+        "6": {
+          "mean_tmax_c": 32.95,
+          "p90_tmax_c": 36.38,
+          "p50_tmin_c": 26.78
+        },
+        "7": {
+          "mean_tmax_c": 31.14,
+          "p90_tmax_c": 32.87,
+          "p50_tmin_c": 26.16
+        },
+        "8": {
+          "mean_tmax_c": 31.02,
+          "p90_tmax_c": 32.61,
+          "p50_tmin_c": 25.86
+        },
+        "9": {
+          "mean_tmax_c": 30.93,
+          "p90_tmax_c": 32.72,
+          "p50_tmin_c": 25.48
+        },
+        "10": {
+          "mean_tmax_c": 30.41,
+          "p90_tmax_c": 32.27,
+          "p50_tmin_c": 23.4
+        },
+        "11": {
+          "mean_tmax_c": 28.6,
+          "p90_tmax_c": 30.39,
+          "p50_tmin_c": 18.71
+        },
+        "12": {
+          "mean_tmax_c": 25.47,
+          "p90_tmax_c": 28.27,
+          "p50_tmin_c": 14.42
+        }
+      }
+    },
+    "London_UK": {
+      "location_id": "London_UK",
+      "latitude": 51.5074,
+      "longitude": -0.1278,
+      "geo_holdout": true,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 14.47,
+      "train_tmax_p90_c": 28.0,
+      "train_tmin_p50_c": 12.0,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 7.26,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 8.01,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 10.54,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "4": {
+          "mean_tmax_c": 13.84,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "5": {
+          "mean_tmax_c": 16.7,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "6": {
+          "mean_tmax_c": 19.96,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.1
+        },
+        "7": {
+          "mean_tmax_c": 22.3,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 13.49
+        },
+        "8": {
+          "mean_tmax_c": 21.33,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 13.22
+        },
+        "9": {
+          "mean_tmax_c": 19.04,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.02
+        },
+        "10": {
+          "mean_tmax_c": 15.1,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "11": {
+          "mean_tmax_c": 10.64,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "12": {
+          "mean_tmax_c": 8.53,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    },
+    "Manaus_BR": {
+      "location_id": "Manaus_BR",
+      "latitude": -3.119,
+      "longitude": -60.0217,
+      "geo_holdout": true,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 30.04,
+      "train_tmax_p90_c": 35.3,
+      "train_tmin_p50_c": 24.1,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 29.26,
+          "p90_tmax_c": 31.18,
+          "p50_tmin_c": 24.02
+        },
+        "2": {
+          "mean_tmax_c": 29.08,
+          "p90_tmax_c": 31.38,
+          "p50_tmin_c": 24.1
+        },
+        "3": {
+          "mean_tmax_c": 29.25,
+          "p90_tmax_c": 31.29,
+          "p50_tmin_c": 24.16
+        },
+        "4": {
+          "mean_tmax_c": 28.95,
+          "p90_tmax_c": 30.71,
+          "p50_tmin_c": 24.05
+        },
+        "5": {
+          "mean_tmax_c": 29.1,
+          "p90_tmax_c": 30.55,
+          "p50_tmin_c": 24.05
+        },
+        "6": {
+          "mean_tmax_c": 29.41,
+          "p90_tmax_c": 30.62,
+          "p50_tmin_c": 23.91
+        },
+        "7": {
+          "mean_tmax_c": 29.96,
+          "p90_tmax_c": 31.6,
+          "p50_tmin_c": 23.88
+        },
+        "8": {
+          "mean_tmax_c": 31.65,
+          "p90_tmax_c": 33.82,
+          "p50_tmin_c": 24.39
+        },
+        "9": {
+          "mean_tmax_c": 32.07,
+          "p90_tmax_c": 34.81,
+          "p50_tmin_c": 24.92
+        },
+        "10": {
+          "mean_tmax_c": 31.64,
+          "p90_tmax_c": 34.23,
+          "p50_tmin_c": 25.11
+        },
+        "11": {
+          "mean_tmax_c": 30.54,
+          "p90_tmax_c": 32.82,
+          "p50_tmin_c": 24.93
+        },
+        "12": {
+          "mean_tmax_c": 29.49,
+          "p90_tmax_c": 31.49,
+          "p50_tmin_c": 24.34
+        }
+      }
+    },
+    "Manila_PH": {
+      "location_id": "Manila_PH",
+      "latitude": 14.5995,
+      "longitude": 120.9842,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 30.12,
+      "train_tmax_p90_c": 35.3,
+      "train_tmin_p50_c": 24.8,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 28.38,
+          "p90_tmax_c": 30.08,
+          "p50_tmin_c": 22.91
+        },
+        "2": {
+          "mean_tmax_c": 29.34,
+          "p90_tmax_c": 31.3,
+          "p50_tmin_c": 22.86
+        },
+        "3": {
+          "mean_tmax_c": 30.9,
+          "p90_tmax_c": 32.95,
+          "p50_tmin_c": 23.95
+        },
+        "4": {
+          "mean_tmax_c": 32.96,
+          "p90_tmax_c": 34.6,
+          "p50_tmin_c": 25.45
+        },
+        "5": {
+          "mean_tmax_c": 32.96,
+          "p90_tmax_c": 35.07,
+          "p50_tmin_c": 26.34
+        },
+        "6": {
+          "mean_tmax_c": 30.67,
+          "p90_tmax_c": 32.93,
+          "p50_tmin_c": 25.74
+        },
+        "7": {
+          "mean_tmax_c": 29.45,
+          "p90_tmax_c": 31.3,
+          "p50_tmin_c": 25.24
+        },
+        "8": {
+          "mean_tmax_c": 29.08,
+          "p90_tmax_c": 30.8,
+          "p50_tmin_c": 25.14
+        },
+        "9": {
+          "mean_tmax_c": 29.31,
+          "p90_tmax_c": 30.75,
+          "p50_tmin_c": 24.97
+        },
+        "10": {
+          "mean_tmax_c": 29.46,
+          "p90_tmax_c": 30.86,
+          "p50_tmin_c": 24.72
+        },
+        "11": {
+          "mean_tmax_c": 29.88,
+          "p90_tmax_c": 31.29,
+          "p50_tmin_c": 24.52
+        },
+        "12": {
+          "mean_tmax_c": 29.05,
+          "p90_tmax_c": 30.92,
+          "p50_tmin_c": 23.93
+        }
+      }
+    },
+    "Melbourne_AU": {
+      "location_id": "Melbourne_AU",
+      "latitude": -37.8136,
+      "longitude": 144.9631,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 19.71,
+      "train_tmax_p90_c": 35.6,
+      "train_tmin_p50_c": 12.0,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 26.71,
+          "p90_tmax_c": 35.24,
+          "p50_tmin_c": 15.06
+        },
+        "2": {
+          "mean_tmax_c": 26.0,
+          "p90_tmax_c": 33.09,
+          "p50_tmin_c": 15.11
+        },
+        "3": {
+          "mean_tmax_c": 23.86,
+          "p90_tmax_c": 30.39,
+          "p50_tmin_c": 13.77
+        },
+        "4": {
+          "mean_tmax_c": 20.18,
+          "p90_tmax_c": 28.01,
+          "p50_tmin_c": 12.05
+        },
+        "5": {
+          "mean_tmax_c": 16.3,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "6": {
+          "mean_tmax_c": 13.66,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "7": {
+          "mean_tmax_c": 13.16,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "8": {
+          "mean_tmax_c": 13.89,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "9": {
+          "mean_tmax_c": 16.54,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "10": {
+          "mean_tmax_c": 19.79,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "11": {
+          "mean_tmax_c": 22.22,
+          "p90_tmax_c": 29.79,
+          "p50_tmin_c": 12.01
+        },
+        "12": {
+          "mean_tmax_c": 24.6,
+          "p90_tmax_c": 33.06,
+          "p50_tmin_c": 13.19
+        }
+      }
+    },
+    "MexicoCity_MX": {
+      "location_id": "MexicoCity_MX",
+      "latitude": 19.4326,
+      "longitude": -99.1332,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 22.81,
+      "train_tmax_p90_c": 29.7,
+      "train_tmin_p50_c": 12.0,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 20.81,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 23.24,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 24.96,
+          "p90_tmax_c": 28.31,
+          "p50_tmin_c": 12.0
+        },
+        "4": {
+          "mean_tmax_c": 26.24,
+          "p90_tmax_c": 29.1,
+          "p50_tmin_c": 12.0
+        },
+        "5": {
+          "mean_tmax_c": 26.01,
+          "p90_tmax_c": 29.35,
+          "p50_tmin_c": 12.58
+        },
+        "6": {
+          "mean_tmax_c": 23.43,
+          "p90_tmax_c": 28.39,
+          "p50_tmin_c": 13.2
+        },
+        "7": {
+          "mean_tmax_c": 21.65,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.57
+        },
+        "8": {
+          "mean_tmax_c": 21.95,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.7
+        },
+        "9": {
+          "mean_tmax_c": 21.16,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.67
+        },
+        "10": {
+          "mean_tmax_c": 21.49,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.03
+        },
+        "11": {
+          "mean_tmax_c": 21.23,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "12": {
+          "mean_tmax_c": 21.57,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    },
+    "Montreal_CA": {
+      "location_id": "Montreal_CA",
+      "latitude": 45.5017,
+      "longitude": -73.5673,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 11.78,
+      "train_tmax_p90_c": 30.8,
+      "train_tmin_p50_c": 12.0,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": -4.28,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": -2.98,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 3.09,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "4": {
+          "mean_tmax_c": 10.81,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "5": {
+          "mean_tmax_c": 19.18,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "6": {
+          "mean_tmax_c": 23.36,
+          "p90_tmax_c": 28.68,
+          "p50_tmin_c": 14.19
+        },
+        "7": {
+          "mean_tmax_c": 26.42,
+          "p90_tmax_c": 30.22,
+          "p50_tmin_c": 17.55
+        },
+        "8": {
+          "mean_tmax_c": 25.09,
+          "p90_tmax_c": 28.67,
+          "p50_tmin_c": 16.85
+        },
+        "9": {
+          "mean_tmax_c": 21.12,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 13.21
+        },
+        "10": {
+          "mean_tmax_c": 13.7,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "11": {
+          "mean_tmax_c": 5.72,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "12": {
+          "mean_tmax_c": -0.74,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    },
+    "Nairobi_KE": {
+      "location_id": "Nairobi_KE",
+      "latitude": -1.2921,
+      "longitude": 36.8219,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 24.46,
+      "train_tmax_p90_c": 29.69,
+      "train_tmin_p50_c": 14.7,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 26.21,
+          "p90_tmax_c": 28.37,
+          "p50_tmin_c": 14.63
+        },
+        "2": {
+          "mean_tmax_c": 26.92,
+          "p90_tmax_c": 29.05,
+          "p50_tmin_c": 15.06
+        },
+        "3": {
+          "mean_tmax_c": 26.76,
+          "p90_tmax_c": 29.38,
+          "p50_tmin_c": 15.61
+        },
+        "4": {
+          "mean_tmax_c": 24.69,
+          "p90_tmax_c": 28.14,
+          "p50_tmin_c": 15.84
+        },
+        "5": {
+          "mean_tmax_c": 23.36,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 15.0
+        },
+        "6": {
+          "mean_tmax_c": 22.51,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 13.33
+        },
+        "7": {
+          "mean_tmax_c": 22.38,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.43
+        },
+        "8": {
+          "mean_tmax_c": 22.82,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.71
+        },
+        "9": {
+          "mean_tmax_c": 24.52,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 13.26
+        },
+        "10": {
+          "mean_tmax_c": 25.5,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 14.77
+        },
+        "11": {
+          "mean_tmax_c": 23.79,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 15.03
+        },
+        "12": {
+          "mean_tmax_c": 24.22,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 14.66
+        }
+      }
+    },
+    "NewYork_US": {
+      "location_id": "NewYork_US",
+      "latitude": 40.7812,
+      "longitude": -73.9665,
+      "geo_holdout": true,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 16.71,
+      "train_tmax_p90_c": 33.3,
+      "train_tmin_p50_c": 12.0,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 3.6,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 4.88,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 9.46,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "4": {
+          "mean_tmax_c": 15.73,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "5": {
+          "mean_tmax_c": 21.45,
+          "p90_tmax_c": 28.8,
+          "p50_tmin_c": 12.57
+        },
+        "6": {
+          "mean_tmax_c": 26.15,
+          "p90_tmax_c": 31.27,
+          "p50_tmin_c": 17.27
+        },
+        "7": {
+          "mean_tmax_c": 29.44,
+          "p90_tmax_c": 32.99,
+          "p50_tmin_c": 20.62
+        },
+        "8": {
+          "mean_tmax_c": 27.91,
+          "p90_tmax_c": 31.71,
+          "p50_tmin_c": 19.82
+        },
+        "9": {
+          "mean_tmax_c": 24.53,
+          "p90_tmax_c": 29.49,
+          "p50_tmin_c": 16.38
+        },
+        "10": {
+          "mean_tmax_c": 18.35,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.29
+        },
+        "11": {
+          "mean_tmax_c": 11.46,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "12": {
+          "mean_tmax_c": 6.87,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    },
+    "Paris_FR": {
+      "location_id": "Paris_FR",
+      "latitude": 48.8566,
+      "longitude": 2.3522,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 16.02,
+      "train_tmax_p90_c": 30.4,
+      "train_tmin_p50_c": 12.0,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 7.08,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 8.48,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 12.11,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "4": {
+          "mean_tmax_c": 15.87,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "5": {
+          "mean_tmax_c": 18.62,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "6": {
+          "mean_tmax_c": 22.5,
+          "p90_tmax_c": 28.73,
+          "p50_tmin_c": 12.92
+        },
+        "7": {
+          "mean_tmax_c": 24.93,
+          "p90_tmax_c": 30.1,
+          "p50_tmin_c": 15.0
+        },
+        "8": {
+          "mean_tmax_c": 24.57,
+          "p90_tmax_c": 29.69,
+          "p50_tmin_c": 14.39
+        },
+        "9": {
+          "mean_tmax_c": 21.58,
+          "p90_tmax_c": 28.17,
+          "p50_tmin_c": 12.35
+        },
+        "10": {
+          "mean_tmax_c": 16.67,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "11": {
+          "mean_tmax_c": 11.12,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "12": {
+          "mean_tmax_c": 8.24,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    },
+    "Patna_IN": {
+      "location_id": "Patna_IN",
+      "latitude": 25.5941,
+      "longitude": 85.1376,
+      "geo_holdout": true,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 30.54,
+      "train_tmax_p90_c": 41.59,
+      "train_tmin_p50_c": 22.95,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 21.55,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 25.88,
+          "p90_tmax_c": 29.85,
+          "p50_tmin_c": 13.45
+        },
+        "3": {
+          "mean_tmax_c": 32.06,
+          "p90_tmax_c": 35.77,
+          "p50_tmin_c": 18.43
+        },
+        "4": {
+          "mean_tmax_c": 36.92,
+          "p90_tmax_c": 40.52,
+          "p50_tmin_c": 22.98
+        },
+        "5": {
+          "mean_tmax_c": 37.35,
+          "p90_tmax_c": 41.35,
+          "p50_tmin_c": 25.9
+        },
+        "6": {
+          "mean_tmax_c": 35.81,
+          "p90_tmax_c": 40.45,
+          "p50_tmin_c": 26.88
+        },
+        "7": {
+          "mean_tmax_c": 32.18,
+          "p90_tmax_c": 34.54,
+          "p50_tmin_c": 26.42
+        },
+        "8": {
+          "mean_tmax_c": 31.92,
+          "p90_tmax_c": 33.39,
+          "p50_tmin_c": 26.24
+        },
+        "9": {
+          "mean_tmax_c": 31.26,
+          "p90_tmax_c": 33.04,
+          "p50_tmin_c": 25.53
+        },
+        "10": {
+          "mean_tmax_c": 30.38,
+          "p90_tmax_c": 32.25,
+          "p50_tmin_c": 22.27
+        },
+        "11": {
+          "mean_tmax_c": 27.71,
+          "p90_tmax_c": 29.7,
+          "p50_tmin_c": 16.77
+        },
+        "12": {
+          "mean_tmax_c": 23.37,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.61
+        }
+      }
+    },
+    "Phoenix_US": {
+      "location_id": "Phoenix_US",
+      "latitude": 33.4484,
+      "longitude": -112.074,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 30.92,
+      "train_tmax_p90_c": 44.6,
+      "train_tmin_p50_c": 16.0,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 19.68,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 21.79,
+          "p90_tmax_c": 28.24,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 26.52,
+          "p90_tmax_c": 31.57,
+          "p50_tmin_c": 12.05
+        },
+        "4": {
+          "mean_tmax_c": 31.11,
+          "p90_tmax_c": 35.82,
+          "p50_tmin_c": 14.82
+        },
+        "5": {
+          "mean_tmax_c": 34.64,
+          "p90_tmax_c": 39.93,
+          "p50_tmin_c": 19.41
+        },
+        "6": {
+          "mean_tmax_c": 41.15,
+          "p90_tmax_c": 43.98,
+          "p50_tmin_c": 25.0
+        },
+        "7": {
+          "mean_tmax_c": 41.13,
+          "p90_tmax_c": 44.26,
+          "p50_tmin_c": 28.57
+        },
+        "8": {
+          "mean_tmax_c": 40.56,
+          "p90_tmax_c": 44.33,
+          "p50_tmin_c": 28.28
+        },
+        "9": {
+          "mean_tmax_c": 37.79,
+          "p90_tmax_c": 41.52,
+          "p50_tmin_c": 24.15
+        },
+        "10": {
+          "mean_tmax_c": 31.89,
+          "p90_tmax_c": 36.94,
+          "p50_tmin_c": 17.15
+        },
+        "11": {
+          "mean_tmax_c": 25.26,
+          "p90_tmax_c": 30.65,
+          "p50_tmin_c": 12.38
+        },
+        "12": {
+          "mean_tmax_c": 19.05,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    },
+    "Rome_IT": {
+      "location_id": "Rome_IT",
+      "latitude": 41.9028,
+      "longitude": 12.4964,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 20.84,
+      "train_tmax_p90_c": 35.7,
+      "train_tmin_p50_c": 12.0,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 11.67,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 12.9,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 15.64,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "4": {
+          "mean_tmax_c": 19.04,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "5": {
+          "mean_tmax_c": 22.28,
+          "p90_tmax_c": 28.27,
+          "p50_tmin_c": 12.63
+        },
+        "6": {
+          "mean_tmax_c": 27.84,
+          "p90_tmax_c": 32.26,
+          "p50_tmin_c": 16.76
+        },
+        "7": {
+          "mean_tmax_c": 31.11,
+          "p90_tmax_c": 34.79,
+          "p50_tmin_c": 19.81
+        },
+        "8": {
+          "mean_tmax_c": 31.48,
+          "p90_tmax_c": 35.08,
+          "p50_tmin_c": 20.11
+        },
+        "9": {
+          "mean_tmax_c": 26.44,
+          "p90_tmax_c": 30.62,
+          "p50_tmin_c": 17.11
+        },
+        "10": {
+          "mean_tmax_c": 21.54,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 13.17
+        },
+        "11": {
+          "mean_tmax_c": 16.8,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "12": {
+          "mean_tmax_c": 12.84,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    },
+    "Rosario_AR": {
+      "location_id": "Rosario_AR",
+      "latitude": -32.9442,
+      "longitude": -60.6505,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 23.22,
+      "train_tmax_p90_c": 34.3,
+      "train_tmin_p50_c": 13.65,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 30.4,
+          "p90_tmax_c": 34.2,
+          "p50_tmin_c": 20.56
+        },
+        "2": {
+          "mean_tmax_c": 28.62,
+          "p90_tmax_c": 32.8,
+          "p50_tmin_c": 19.91
+        },
+        "3": {
+          "mean_tmax_c": 26.35,
+          "p90_tmax_c": 30.68,
+          "p50_tmin_c": 17.2
+        },
+        "4": {
+          "mean_tmax_c": 23.34,
+          "p90_tmax_c": 28.15,
+          "p50_tmin_c": 14.43
+        },
+        "5": {
+          "mean_tmax_c": 19.02,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.08
+        },
+        "6": {
+          "mean_tmax_c": 16.31,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "7": {
+          "mean_tmax_c": 15.64,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "8": {
+          "mean_tmax_c": 18.46,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "9": {
+          "mean_tmax_c": 20.94,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "10": {
+          "mean_tmax_c": 23.33,
+          "p90_tmax_c": 28.76,
+          "p50_tmin_c": 13.11
+        },
+        "11": {
+          "mean_tmax_c": 26.95,
+          "p90_tmax_c": 31.4,
+          "p50_tmin_c": 16.16
+        },
+        "12": {
+          "mean_tmax_c": 29.62,
+          "p90_tmax_c": 33.41,
+          "p50_tmin_c": 18.69
+        }
+      }
+    },
+    "SaoPaulo_BR": {
+      "location_id": "SaoPaulo_BR",
+      "latitude": -23.5505,
+      "longitude": -46.6333,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 24.58,
+      "train_tmax_p90_c": 32.0,
+      "train_tmin_p50_c": 16.3,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 27.11,
+          "p90_tmax_c": 30.73,
+          "p50_tmin_c": 19.59
+        },
+        "2": {
+          "mean_tmax_c": 27.25,
+          "p90_tmax_c": 30.5,
+          "p50_tmin_c": 19.36
+        },
+        "3": {
+          "mean_tmax_c": 25.93,
+          "p90_tmax_c": 28.99,
+          "p50_tmin_c": 18.58
+        },
+        "4": {
+          "mean_tmax_c": 24.43,
+          "p90_tmax_c": 28.11,
+          "p50_tmin_c": 16.63
+        },
+        "5": {
+          "mean_tmax_c": 22.29,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 14.41
+        },
+        "6": {
+          "mean_tmax_c": 21.57,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 13.12
+        },
+        "7": {
+          "mean_tmax_c": 21.82,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.47
+        },
+        "8": {
+          "mean_tmax_c": 22.85,
+          "p90_tmax_c": 28.67,
+          "p50_tmin_c": 12.99
+        },
+        "9": {
+          "mean_tmax_c": 25.41,
+          "p90_tmax_c": 31.56,
+          "p50_tmin_c": 14.83
+        },
+        "10": {
+          "mean_tmax_c": 25.18,
+          "p90_tmax_c": 31.26,
+          "p50_tmin_c": 16.2
+        },
+        "11": {
+          "mean_tmax_c": 24.76,
+          "p90_tmax_c": 29.45,
+          "p50_tmin_c": 16.76
+        },
+        "12": {
+          "mean_tmax_c": 26.48,
+          "p90_tmax_c": 30.26,
+          "p50_tmin_c": 18.62
+        }
+      }
+    },
+    "Seoul_KR": {
+      "location_id": "Seoul_KR",
+      "latitude": 37.5665,
+      "longitude": 126.978,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 16.53,
+      "train_tmax_p90_c": 33.3,
+      "train_tmin_p50_c": 12.0,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 1.29,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 4.6,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 10.55,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "4": {
+          "mean_tmax_c": 16.58,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "5": {
+          "mean_tmax_c": 22.55,
+          "p90_tmax_c": 28.16,
+          "p50_tmin_c": 12.84
+        },
+        "6": {
+          "mean_tmax_c": 27.09,
+          "p90_tmax_c": 30.0,
+          "p50_tmin_c": 17.85
+        },
+        "7": {
+          "mean_tmax_c": 28.62,
+          "p90_tmax_c": 32.03,
+          "p50_tmin_c": 22.07
+        },
+        "8": {
+          "mean_tmax_c": 29.11,
+          "p90_tmax_c": 32.28,
+          "p50_tmin_c": 22.34
+        },
+        "9": {
+          "mean_tmax_c": 24.9,
+          "p90_tmax_c": 28.51,
+          "p50_tmin_c": 16.77
+        },
+        "10": {
+          "mean_tmax_c": 18.71,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.08
+        },
+        "11": {
+          "mean_tmax_c": 10.84,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "12": {
+          "mean_tmax_c": 2.85,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    },
+    "Seville_ES": {
+      "location_id": "Seville_ES",
+      "latitude": 37.3891,
+      "longitude": -5.9845,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 25.16,
+      "train_tmax_p90_c": 40.0,
+      "train_tmin_p50_c": 13.35,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 15.54,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 17.29,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 20.01,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "4": {
+          "mean_tmax_c": 22.64,
+          "p90_tmax_c": 28.64,
+          "p50_tmin_c": 12.42
+        },
+        "5": {
+          "mean_tmax_c": 27.74,
+          "p90_tmax_c": 33.88,
+          "p50_tmin_c": 15.17
+        },
+        "6": {
+          "mean_tmax_c": 32.21,
+          "p90_tmax_c": 37.37,
+          "p50_tmin_c": 18.71
+        },
+        "7": {
+          "mean_tmax_c": 36.0,
+          "p90_tmax_c": 39.75,
+          "p50_tmin_c": 21.5
+        },
+        "8": {
+          "mean_tmax_c": 36.34,
+          "p90_tmax_c": 39.44,
+          "p50_tmin_c": 22.06
+        },
+        "9": {
+          "mean_tmax_c": 31.42,
+          "p90_tmax_c": 36.05,
+          "p50_tmin_c": 19.35
+        },
+        "10": {
+          "mean_tmax_c": 26.23,
+          "p90_tmax_c": 31.4,
+          "p50_tmin_c": 15.52
+        },
+        "11": {
+          "mean_tmax_c": 19.23,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.08
+        },
+        "12": {
+          "mean_tmax_c": 16.73,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    },
+    "StLouis_US": {
+      "location_id": "StLouis_US",
+      "latitude": 38.627,
+      "longitude": -90.1994,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 19.38,
+      "train_tmax_p90_c": 35.6,
+      "train_tmin_p50_c": 12.0,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 4.92,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 7.04,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 14.06,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "4": {
+          "mean_tmax_c": 20.0,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "5": {
+          "mean_tmax_c": 24.86,
+          "p90_tmax_c": 30.26,
+          "p50_tmin_c": 14.96
+        },
+        "6": {
+          "mean_tmax_c": 30.18,
+          "p90_tmax_c": 34.12,
+          "p50_tmin_c": 20.32
+        },
+        "7": {
+          "mean_tmax_c": 31.55,
+          "p90_tmax_c": 35.36,
+          "p50_tmin_c": 22.13
+        },
+        "8": {
+          "mean_tmax_c": 30.43,
+          "p90_tmax_c": 34.4,
+          "p50_tmin_c": 20.93
+        },
+        "9": {
+          "mean_tmax_c": 27.41,
+          "p90_tmax_c": 32.27,
+          "p50_tmin_c": 17.56
+        },
+        "10": {
+          "mean_tmax_c": 20.62,
+          "p90_tmax_c": 28.5,
+          "p50_tmin_c": 12.42
+        },
+        "11": {
+          "mean_tmax_c": 12.84,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "12": {
+          "mean_tmax_c": 7.94,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    },
+    "Tokyo_JP": {
+      "location_id": "Tokyo_JP",
+      "latitude": 35.6762,
+      "longitude": 139.6503,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 19.29,
+      "train_tmax_p90_c": 33.7,
+      "train_tmin_p50_c": 12.0,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 8.52,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 9.52,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 13.27,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "4": {
+          "mean_tmax_c": 17.64,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "5": {
+          "mean_tmax_c": 22.81,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 14.75
+        },
+        "6": {
+          "mean_tmax_c": 25.32,
+          "p90_tmax_c": 28.91,
+          "p50_tmin_c": 18.76
+        },
+        "7": {
+          "mean_tmax_c": 28.88,
+          "p90_tmax_c": 32.45,
+          "p50_tmin_c": 22.91
+        },
+        "8": {
+          "mean_tmax_c": 30.56,
+          "p90_tmax_c": 33.42,
+          "p50_tmin_c": 24.15
+        },
+        "9": {
+          "mean_tmax_c": 26.53,
+          "p90_tmax_c": 30.67,
+          "p50_tmin_c": 20.25
+        },
+        "10": {
+          "mean_tmax_c": 21.13,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 14.38
+        },
+        "11": {
+          "mean_tmax_c": 15.99,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "12": {
+          "mean_tmax_c": 10.72,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    },
+    "Wuhan_CN": {
+      "location_id": "Wuhan_CN",
+      "latitude": 30.5928,
+      "longitude": 114.3055,
+      "geo_holdout": false,
+      "train_discharge_median_m3s": 1.0,
+      "train_discharge_p95_m3s": null,
+      "heavy_rain_threshold_mm": 35.0,
+      "train_tmax_mean_c": 21.66,
+      "train_tmax_p90_c": 36.69,
+      "train_tmin_p50_c": 14.65,
+      "monthly_heat_climatology": {
+        "1": {
+          "mean_tmax_c": 8.92,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "2": {
+          "mean_tmax_c": 11.6,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "3": {
+          "mean_tmax_c": 16.85,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        },
+        "4": {
+          "mean_tmax_c": 22.17,
+          "p90_tmax_c": 28.31,
+          "p50_tmin_c": 14.02
+        },
+        "5": {
+          "mean_tmax_c": 26.58,
+          "p90_tmax_c": 30.77,
+          "p50_tmin_c": 18.87
+        },
+        "6": {
+          "mean_tmax_c": 29.52,
+          "p90_tmax_c": 32.97,
+          "p50_tmin_c": 23.07
+        },
+        "7": {
+          "mean_tmax_c": 32.2,
+          "p90_tmax_c": 35.36,
+          "p50_tmin_c": 26.39
+        },
+        "8": {
+          "mean_tmax_c": 32.5,
+          "p90_tmax_c": 35.98,
+          "p50_tmin_c": 26.05
+        },
+        "9": {
+          "mean_tmax_c": 28.49,
+          "p90_tmax_c": 33.05,
+          "p50_tmin_c": 21.2
+        },
+        "10": {
+          "mean_tmax_c": 22.7,
+          "p90_tmax_c": 28.75,
+          "p50_tmin_c": 15.07
+        },
+        "11": {
+          "mean_tmax_c": 16.91,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.01
+        },
+        "12": {
+          "mean_tmax_c": 10.9,
+          "p90_tmax_c": 28.0,
+          "p50_tmin_c": 12.0
+        }
+      }
+    }
+  }
+}

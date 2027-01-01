@@ -1,0 +1,9 @@
+[project]
+name = "global-disaster-prediction-backend"
+version = "0.1.0"
+description = "FastAPI backend for the Global Disaster Prediction and Early Warning System"
+requires-python = ">=3.11,<3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

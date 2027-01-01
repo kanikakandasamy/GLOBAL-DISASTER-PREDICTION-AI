@@ -1,0 +1,125 @@
+{
+  "generated_at_utc": "2027-01-01T17:27:43.636405+00:00",
+  "training_mode": "full",
+  "models": {
+    "flood": {
+      "artifact_file": "flood_model.joblib",
+      "model_name": "HistGradientBoostingClassifier (Sigmoid Calibrated)",
+      "decision_threshold": 0.24,
+      "feature_names": [
+        "elevation_m",
+        "precip_1d_mm",
+        "precip_3d_sum_mm",
+        "precip_7d_sum_mm",
+        "precip_14d_sum_mm",
+        "precipitation_hours",
+        "soil_moisture_0_7cm_mean",
+        "soil_moisture_0_7cm_max",
+        "rh_mean_pct",
+        "pressure_msl_mean_hpa",
+        "river_discharge_m3s",
+        "river_discharge_max_m3s",
+        "river_discharge_3d_mean_m3s",
+        "river_discharge_change_1d_m3s",
+        "river_discharge_anomaly_ratio",
+        "month_sin",
+        "month_cos"
+      ]
+    },
+    "heavy_rainfall": {
+      "artifact_file": "heavy_rainfall_model.joblib",
+      "model_name": "RandomForestClassifier (Sigmoid Calibrated)",
+      "decision_threshold": 0.05,
+      "feature_names": [
+        "elevation_m",
+        "temp_max_c_lag0",
+        "temp_min_c_lag0",
+        "rh_mean_pct_lag0",
+        "rh_min_pct_lag0",
+        "pressure_msl_mean_hpa_lag0",
+        "pressure_msl_min_hpa_lag0",
+        "pressure_drop_24h_hpa",
+        "wind_speed_max_kmh_lag0",
+        "wind_gusts_max_kmh_lag0",
+        "precip_1d_mm_lag0",
+        "precip_3d_sum_mm_lag0",
+        "precip_hours_lag0",
+        "soil_moisture_0_7cm_mean_lag0",
+        "month_sin",
+        "month_cos",
+        "regional_heavy_rain_threshold_mm"
+      ]
+    },
+    "heatwave": {
+      "artifact_file": "heatwave_model.joblib",
+      "model_name": "HistGradientBoostingClassifier (Sigmoid Calibrated)",
+      "decision_threshold": 0.2,
+      "feature_names": [
+        "elevation_m",
+        "temp_max_c",
+        "temp_min_c",
+        "apparent_temp_max_c",
+        "temp_max_3d_mean_c",
+        "temp_max_anomaly_vs_train_c",
+        "rh_mean_pct",
+        "rh_min_pct",
+        "wind_speed_10m_max",
+        "pressure_msl_mean_hpa",
+        "precip_7d_sum_mm",
+        "hot_day_flag_obs",
+        "consecutive_hot_days_to_date",
+        "heat_tmax_threshold_c",
+        "heat_tmin_threshold_c",
+        "month_sin",
+        "month_cos"
+      ]
+    }
+  },
+  "dataset_summary": {
+    "training_mode": "full",
+    "chronological_splits": {
+      "train_baseline": "2010-01-01..2021-12-31",
+      "val": "2022-01-01..2023-12-31",
+      "test": "2024-01-01..2025-12-31"
+    },
+    "location_selection_summary": {
+      "initial_candidates": 39,
+      "final_selected_count": 35,
+      "excluded_count": 4,
+      "geo_train_count": 29,
+      "geo_holdout_count": 6,
+      "final_selected_by_region": {
+        "South Asia": 4,
+        "Southeast Asia": 4,
+        "East Asia": 3,
+        "Africa": 6,
+        "Europe": 6,
+        "North America": 6,
+        "South America": 4,
+        "Oceania": 2
+      }
+    },
+    "datasets": {
+      "flood_risk_full": {
+        "rows": 204540,
+        "positive_label_count": 18378,
+        "positive_rate_pct": 8.985
+      },
+      "heavy_rainfall_full": {
+        "rows": 204540,
+        "positive_label_count": 4041,
+        "positive_rate_pct": 1.976
+      },
+      "heatwave_risk_full": {
+        "rows": 204540,
+        "positive_label_count": 6855,
+        "positive_rate_pct": 3.351
+      },
+      "ghcn_reanalysis_comparison_full": {
+        "rows": 81816,
+        "positive_label_count": null,
+        "positive_rate_pct": null
+      }
+    }
+  }
+}
