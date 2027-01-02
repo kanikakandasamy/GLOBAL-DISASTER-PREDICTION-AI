@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CircleMarker, MapContainer, Polyline, Popup, TileLayer, useMapEvents } from "react-leaflet";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Crosshair, Globe2, Loader2, MapPin } from "lucide-react";
-import { assessLiveRisk, fetchLiveCyclones, fetchLocations } from "../lib/api";
+import { assessLiveRisk, extractApiErrorMessage, fetchLiveCyclones, fetchLocations } from "../lib/api";
 import { HazardGaugeCard } from "../components/HazardGaugeCard";
 import { ProvenanceBanner } from "../components/ProvenanceBanner";
 import { RiskBadge, riskColorHex } from "../components/RiskBadge";
@@ -360,7 +360,10 @@ export function GlobalMapPage() {
 
           {assessMutation.isError && (
             <div className="mt-3 rounded-lg bg-rose-50 p-3 text-xs text-rose-700">
-              Failed to retrieve live telemetry for this coordinate. Please try another land coordinate or retry shortly.
+              {extractApiErrorMessage(
+                assessMutation.error,
+                "Failed to retrieve live telemetry for this coordinate. Please try another land coordinate or retry shortly."
+              )}
             </div>
           )}
         </div>

@@ -6,12 +6,15 @@ from app.api.deps import get_assessment_orchestrator
 from app.db.session import get_db
 from app.models.disaster import RiskAssessment
 from app.schemas.predictions import (
+    BatchAssessmentRequest,
+    BatchAssessmentResponse,
     LiveAssessmentRequest,
     RiskAssessmentHistoryItem,
     RiskAssessmentResponse,
     RiskHistoryResponse,
     ScenarioSimulationRequest,
 )
+from app.api.v1.errors import raise_upstream_http_exception
 from app.services.assessment_service import AssessmentOrchestrator
 from app.services.weather_service import ExternalAPIError
 
@@ -30,7 +33,17 @@ def assess_live_risk(
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ExternalAPIError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
+        raise_upstream_http_exception(exc)
+
+
+@router.post("/assess-batch", response_model=BatchAssessmentResponse)
+def assess_batch_risk(
+    payload: BatchAssessmentRequest,
+    db: Session = Depends(get_db),
+    orchestrator: AssessmentOrchestrator = Depends(get_assessment_orchestrator),
+) -> BatchAssessmentResponse:
+    """Run batched multi-station live assessment with partial upstream failure isolation."""
+    return orchestrator.assess_batch(db, payload)
 
 
 @router.post("/simulate", response_model=RiskAssessmentResponse)

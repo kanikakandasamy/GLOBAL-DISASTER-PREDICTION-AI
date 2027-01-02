@@ -16,7 +16,7 @@ import {
   Sparkles,
   Waves,
 } from "lucide-react";
-import { assessLiveRisk, fetchLocations, fetchOverview } from "../lib/api";
+import { assessBatchRisk, assessLiveRisk, extractApiErrorMessage, fetchLocations, fetchOverview } from "../lib/api";
 import { HazardGaugeCard } from "../components/HazardGaugeCard";
 import { ProvenanceBanner } from "../components/ProvenanceBanner";
 import { RiskBadge } from "../components/RiskBadge";
@@ -54,15 +54,11 @@ export function OverviewPage() {
 
   const handleGlobalBenchmarkScan = async () => {
     setScanError(null);
-    let lastRes: RiskAssessmentResponse | null = null;
     try {
-      for (let i = 0; i < BENCHMARK_CITIES.length; i += 1) {
-        const id = BENCHMARK_CITIES[i];
-        setScanProgress(`Scanning live feeds (${i + 1}/${BENCHMARK_CITIES.length}): ${id}...`);
-        lastRes = await assessLiveRisk({ location_id: id, save_history: true });
-      }
-      if (lastRes) {
-        setQuickResult(lastRes);
+      setScanProgress(`Scanning ${BENCHMARK_CITIES.length} benchmark stations (batched & cached)...`);
+      const batch = await assessBatchRisk({ location_ids: BENCHMARK_CITIES, save_history: true });
+      if (batch.results.length > 0) {
+        setQuickResult(batch.results[batch.results.length - 1]);
       }
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["overview"] }),
@@ -70,8 +66,18 @@ export function OverviewPage() {
         queryClient.invalidateQueries({ queryKey: ["history"] }),
         queryClient.invalidateQueries({ queryKey: ["locations"] }),
       ]);
-    } catch {
-      setScanError("One or more upstream Open-Meteo benchmark requests failed. Partial results saved.");
+      if (batch.failed_count > 0) {
+        const rateNote = batch.rate_limited
+          ? ` Open-Meteo rate limit active${batch.retry_after_seconds ? ` (~${Math.ceil(batch.retry_after_seconds)}s cooldown)` : ""}.`
+          : "";
+        setScanError(
+          `Assessed ${batch.succeeded_count}/${batch.total_requested} benchmarks (${batch.failed_count} failed).${rateNote}`
+        );
+      }
+    } catch (err) {
+      setScanError(
+        extractApiErrorMessage(err, "Benchmark batch scan failed due to upstream connectivity issues.")
+      );
     } finally {
       setScanProgress(null);
     }
@@ -219,7 +225,10 @@ export function OverviewPage() {
             </div>
             {quickAssess.isError && (
               <p className="mt-2 text-xs text-rose-300">
-                Upstream error fetching live telemetry. Ensure backend & network connectivity or retry.
+                {extractApiErrorMessage(
+                  quickAssess.error,
+                  "Upstream error fetching live telemetry. Ensure backend & network connectivity or retry."
+                )}
               </p>
             )}
           </div>

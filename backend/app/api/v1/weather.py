@@ -3,6 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_weather_service
+from app.api.v1.errors import raise_upstream_http_exception
 from app.db.session import get_db
 from app.models.disaster import MonitoredLocation
 from app.schemas.weather import LiveWeatherResponse
@@ -41,4 +42,4 @@ def get_live_weather(
             bypass_cache=bypass_cache,
         )
     except ExternalAPIError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
+        raise_upstream_http_exception(exc)

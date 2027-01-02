@@ -302,3 +302,23 @@ export interface ScenarioSimulationRequest {
   heat_tmin_threshold_c: number;
   save_history: boolean;
 }
+
+export interface BatchStationFailure {
+  location_id: string | null;
+  location_name: string;
+  status_code: number;
+  is_rate_limited: boolean;
+  retry_after_seconds: number | null;
+  error: string;
+}
+
+export interface BatchAssessmentResponse {
+  total_requested: number;
+  succeeded_count: number;
+  failed_count: number;
+  cache_hits_count: number;
+  rate_limited: boolean;
+  retry_after_seconds: number | null;
+  results: RiskAssessmentResponse[];
+  failures: BatchStationFailure[];
+}

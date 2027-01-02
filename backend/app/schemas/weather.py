@@ -42,3 +42,6 @@ class LiveWeatherResponse(BaseModel):
     latest_observed: dict[str, Any]
     daily_series: list[DailyWeatherFloodPoint]
     sources: list[DataSourceProvenance]
+    flood_telemetry_available: bool = True
+    telemetry_warnings: list[str] = Field(default_factory=list)
+    cache_hit: bool = False

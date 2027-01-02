@@ -173,14 +173,26 @@ class MLPredictorService:
         month_sin = math.sin(2.0 * math.pi * month / 12.0)
         month_cos = math.cos(2.0 * math.pi * month / 12.0)
 
-        recent_med_q = float(obs.get("recent_30d_median_discharge_m3s") or 0.0)
+        flood_available = bool(weather.flood_telemetry_available and obs.get("river_discharge_m3s") is not None)
+        raw_recent_med = obs.get("recent_30d_median_discharge_m3s")
+        recent_med_q = float(raw_recent_med) if raw_recent_med is not None else 0.0
         clim = self._resolve_climatology(
             weather.location_id, weather.latitude, weather.longitude, doy, recent_med_q
         )
 
-        discharge = float(obs.get("river_discharge_m3s") or 0.0)
-        denom_q = clim["discharge_median_m3s"] if weather.location_id else (recent_med_q if recent_med_q > 0 else 1.0)
-        anomaly_ratio = discharge / max(denom_q, 1e-6) if discharge > 0 or denom_q > 0 else 0.0
+        if flood_available:
+            discharge = float(obs["river_discharge_m3s"])
+            discharge_max = float(obs["river_discharge_max_m3s"]) if obs.get("river_discharge_max_m3s") is not None else discharge
+            discharge_3d = float(obs["river_discharge_3d_mean_m3s"]) if obs.get("river_discharge_3d_mean_m3s") is not None else discharge
+            discharge_chg = float(obs["river_discharge_change_1d_m3s"]) if obs.get("river_discharge_change_1d_m3s") is not None else 0.0
+            denom_q = clim["discharge_median_m3s"] if weather.location_id else (recent_med_q if recent_med_q > 0 else 1.0)
+            anomaly_ratio = round(discharge / max(denom_q, 1e-6) if discharge > 0 or denom_q > 0 else 0.0, 4)
+        else:
+            discharge = float("nan")
+            discharge_max = float("nan")
+            discharge_3d = float("nan")
+            discharge_chg = float("nan")
+            anomaly_ratio = float("nan")
 
         tmax = float(obs.get("temp_max_c") or 20.0)
         tmin = float(obs.get("temp_min_c") or 12.0)
@@ -225,10 +237,10 @@ class MLPredictorService:
             "rh_mean_pct": rh_mean,
             "pressure_msl_mean_hpa": p_mean,
             "river_discharge_m3s": discharge,
-            "river_discharge_max_m3s": float(obs.get("river_discharge_max_m3s") or discharge),
-            "river_discharge_3d_mean_m3s": float(obs.get("river_discharge_3d_mean_m3s") or discharge),
-            "river_discharge_change_1d_m3s": float(obs.get("river_discharge_change_1d_m3s") or 0.0),
-            "river_discharge_anomaly_ratio": round(anomaly_ratio, 4),
+            "river_discharge_max_m3s": discharge_max,
+            "river_discharge_3d_mean_m3s": discharge_3d,
+            "river_discharge_change_1d_m3s": discharge_chg,
+            "river_discharge_anomaly_ratio": anomaly_ratio,
             "month_sin": month_sin,
             "month_cos": month_cos,
         }
@@ -273,7 +285,12 @@ class MLPredictorService:
             "month_cos": month_cos,
         }
 
-        enriched = {**obs, "river_discharge_anomaly_ratio": round(anomaly_ratio, 3), "climatology_applied": clim}
+        enriched = {
+            **obs,
+            "river_discharge_anomaly_ratio": None if math.isnan(anomaly_ratio) else round(anomaly_ratio, 3),
+            "flood_telemetry_available": weather.flood_telemetry_available,
+            "climatology_applied": clim,
+        }
         return flood_features, rain_features, heat_features, enriched
 
     @staticmethod
@@ -350,16 +367,20 @@ class MLPredictorService:
             prob = float(np.clip(bundle["pipeline"].predict_proba(row)[0, 1], 0.0, 1.0))
             threshold = float(bundle.get("decision_threshold", 0.5))
             importances: dict[str, float] = bundle.get("feature_importances", {})
-            ordered_feats = sorted(
-                [(f, float(importances.get(f, 0.0))) for f in feature_names if f not in {"month_sin", "month_cos"}],
-                key=lambda x: x[1],
-                reverse=True,
-            )[:4]
+            ordered_feats = [
+                (fname, imp)
+                for fname, imp in sorted(
+                    [(f, float(importances.get(f, 0.0))) for f in feature_names if f not in {"month_sin", "month_cos"}],
+                    key=lambda x: x[1],
+                    reverse=True,
+                )
+                if fname in feature_map and feature_map[fname] is not None and not math.isnan(float(feature_map[fname]))
+            ][:4]
             top_drivers = [
                 FeatureDriver(
                     feature=fname,
                     label=FEATURE_UNITS_AND_LABELS.get(fname, (fname, ""))[0],
-                    value=round(float(feature_map.get(fname, 0.0)), 3),
+                    value=round(float(feature_map[fname]), 3),
                     unit=FEATURE_UNITS_AND_LABELS.get(fname, (fname, ""))[1],
                     relative_importance=round(min(1.0, max(0.0, imp)), 4),
                 )
@@ -384,18 +405,31 @@ class MLPredictorService:
     @staticmethod
     def _prototype_score(hazard: str, f: dict[str, float]) -> HazardPredictionDetail:
         """Transparent rule-based prototype fallback used only when trained artifacts are unavailable."""
+        def _finite(key: str, default: float) -> float:
+            val = f.get(key)
+            if val is None or (isinstance(val, float) and math.isnan(val)):
+                return default
+            return float(val)
+
         if hazard == "flood":
+            raw_anom = f.get("river_discharge_anomaly_ratio")
+            has_discharge = raw_anom is not None and not math.isnan(float(raw_anom))
+            discharge_term = 0.28 * min(1.0, float(raw_anom) / 3.0) if has_discharge else 0.0
             raw = (
-                0.28 * min(1.0, f.get("river_discharge_anomaly_ratio", 1.0) / 3.0)
-                + 0.28 * min(1.0, f.get("precip_3d_sum_mm", 0.0) / 90.0)
-                + 0.22 * min(1.0, f.get("soil_moisture_0_7cm_mean", 0.2) / 0.45)
-                + 0.22 * min(1.0, f.get("precip_14d_sum_mm", 0.0) / 200.0)
+                discharge_term
+                + 0.28 * min(1.0, _finite("precip_3d_sum_mm", 0.0) / 90.0)
+                + 0.22 * min(1.0, _finite("soil_moisture_0_7cm_mean", 0.2) / 0.45)
+                + 0.22 * min(1.0, _finite("precip_14d_sum_mm", 0.0) / 200.0)
             )
-            drivers = [
-                FeatureDriver(feature="river_discharge_anomaly_ratio", label="Discharge Anomaly Ratio", value=round(f.get("river_discharge_anomaly_ratio", 1.0), 2), unit="x", relative_importance=0.35),
-                FeatureDriver(feature="precip_3d_sum_mm", label="3-Day Cumulative Rain", value=round(f.get("precip_3d_sum_mm", 0.0), 1), unit="mm", relative_importance=0.32),
-                FeatureDriver(feature="soil_moisture_0_7cm_mean", label="Mean Soil Moisture (0-7cm)", value=round(f.get("soil_moisture_0_7cm_mean", 0.0), 3), unit="m³/m³", relative_importance=0.22),
-            ]
+            drivers: list[FeatureDriver] = []
+            if has_discharge:
+                drivers.append(
+                    FeatureDriver(feature="river_discharge_anomaly_ratio", label="Discharge Anomaly Ratio", value=round(float(raw_anom), 2), unit="x", relative_importance=0.35)
+                )
+            drivers.extend([
+                FeatureDriver(feature="precip_3d_sum_mm", label="3-Day Cumulative Rain", value=round(_finite("precip_3d_sum_mm", 0.0), 1), unit="mm", relative_importance=0.32),
+                FeatureDriver(feature="soil_moisture_0_7cm_mean", label="Mean Soil Moisture (0-7cm)", value=round(_finite("soil_moisture_0_7cm_mean", 0.0), 3), unit="m³/m³", relative_importance=0.22),
+            ])
             note = "PROTOTYPE HEURISTIC (trained flood model not loaded): threshold proxy flood risk in next 72h."
             horizon = "Next 72h (GloFAS discharge window)"
         elif hazard == "heavy_rainfall":
@@ -445,8 +479,18 @@ class MLPredictorService:
     def predict_live(self, weather: LiveWeatherResponse) -> tuple[HazardPredictionDetail, HazardPredictionDetail, HazardPredictionDetail, dict[str, Any]]:
         """Run Flood, Heavy Rainfall, and Heatwave inference on live Open-Meteo telemetry."""
         flood_f, rain_f, heat_f, enriched = self._extract_feature_maps_from_live(weather)
+        flood_detail = self._predict_single_hazard("flood", flood_f)
+        if not weather.flood_telemetry_available:
+            flood_detail = flood_detail.model_copy(
+                update={
+                    "label_definition_note": (
+                        f"{flood_detail.label_definition_note} "
+                        "Upstream GloFAS river discharge telemetry was unavailable and left null (not fabricated)."
+                    ).strip()
+                }
+            )
         return (
-            self._predict_single_hazard("flood", flood_f),
+            flood_detail,
             self._predict_single_hazard("heavy_rainfall", rain_f),
             self._predict_single_hazard("heatwave", heat_f),
             enriched,

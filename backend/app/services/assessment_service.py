@@ -7,11 +7,15 @@ from sqlalchemy.orm import Session
 from app.models.disaster import MonitoredLocation, RiskAssessment
 from app.schemas.common import DataSourceProvenance, RiskLevel
 from app.schemas.predictions import (
+    BatchAssessmentRequest,
+    BatchAssessmentResponse,
+    BatchStationFailure,
     HazardPredictionDetail,
     LiveAssessmentRequest,
     RiskAssessmentResponse,
     ScenarioSimulationRequest,
 )
+from app.schemas.weather import LiveWeatherResponse
 from app.services.alert_service import generate_alerts_for_assessment
 from app.services.ml_service import MLPredictorService
 from app.services.weather_service import LiveWeatherService
@@ -46,27 +50,16 @@ class AssessmentOrchestrator:
         self.weather_service = weather_service
         self.ml_service = ml_service
 
-    def assess_live(self, db: Session, req: LiveAssessmentRequest) -> RiskAssessmentResponse:
-        """Execute end-to-end live assessment for a monitored city or clicked map point."""
-        loc_row: MonitoredLocation | None = None
-        if req.location_id:
-            loc_row = db.scalar(
-                select(MonitoredLocation).where(MonitoredLocation.location_id == req.location_id)
-            )
-            if loc_row is None:
-                raise KeyError(f"Unknown monitored location_id '{req.location_id}'.")
-            lat, lon = loc_row.latitude, loc_row.longitude
-            loc_name = f"{loc_row.name}, {loc_row.country}"
-            loc_id = loc_row.location_id
-        else:
-            assert req.latitude is not None and req.longitude is not None
-            lat, lon = float(req.latitude), float(req.longitude)
-            loc_id = None
-            loc_name = req.location_name or f"Custom Coordinate ({lat:.2f}, {lon:.2f})"
-
-        weather = self.weather_service.fetch_live_weather_and_flood(
-            latitude=lat, longitude=lon, location_name=loc_name, location_id=loc_id
-        )
+    def _score_and_persist_live(
+        self,
+        db: Session,
+        *,
+        weather: LiveWeatherResponse,
+        loc_id: str | None,
+        loc_name: str,
+        save_history: bool,
+    ) -> RiskAssessmentResponse:
+        """Score fetched live weather/flood telemetry and optionally persist record & alerts."""
         flood, rain, heat, enriched_obs = self.ml_service.predict_live(weather)
         comp_pct, comp_level, primary = _composite_score(flood, rain, heat)
         any_proto = flood.is_prototype or rain.is_prototype or heat.is_prototype
@@ -75,10 +68,12 @@ class AssessmentOrchestrator:
             f"Primary hazard signal: {primary.replace('_', ' ').title()} ({comp_level} tier). "
             f"Computed from live Open-Meteo Forecast & GloFAS analysis for reference date {weather.reference_date_utc}."
         )
+        if not weather.flood_telemetry_available:
+            advisory += " Note: GloFAS river discharge feed was temporarily unavailable and left null."
 
         assessment_id: int | None = None
         alerts_created = 0
-        if req.save_history:
+        if save_history:
             rec = RiskAssessment(
                 location_id=loc_id,
                 location_name=loc_name,
@@ -111,6 +106,10 @@ class AssessmentOrchestrator:
             assessment_id = rec.id
             alerts_created = len(alerts)
 
+        disclosures = list(STANDARD_DISCLOSURES)
+        if weather.telemetry_warnings:
+            disclosures.extend(weather.telemetry_warnings)
+
         return RiskAssessmentResponse(
             assessment_id=assessment_id,
             created_at_utc=datetime.now(timezone.utc).isoformat(),
@@ -133,7 +132,142 @@ class AssessmentOrchestrator:
             latest_telemetry=enriched_obs,
             daily_series=weather.daily_series,
             sources=weather.sources,
-            scientific_disclosures=STANDARD_DISCLOSURES,
+            scientific_disclosures=disclosures,
+        )
+
+    def assess_live(self, db: Session, req: LiveAssessmentRequest) -> RiskAssessmentResponse:
+        """Execute end-to-end live assessment for a monitored city or clicked map point."""
+        if req.location_id:
+            loc_row = db.scalar(
+                select(MonitoredLocation).where(MonitoredLocation.location_id == req.location_id)
+            )
+            if loc_row is None:
+                raise KeyError(f"Unknown monitored location_id '{req.location_id}'.")
+            lat, lon = loc_row.latitude, loc_row.longitude
+            loc_name = f"{loc_row.name}, {loc_row.country}"
+            loc_id = loc_row.location_id
+        else:
+            assert req.latitude is not None and req.longitude is not None
+            lat, lon = float(req.latitude), float(req.longitude)
+            loc_id = None
+            loc_name = req.location_name or f"Custom Coordinate ({lat:.2f}, {lon:.2f})"
+
+        weather = self.weather_service.fetch_live_weather_and_flood(
+            latitude=lat, longitude=lon, location_name=loc_name, location_id=loc_id
+        )
+        return self._score_and_persist_live(
+            db, weather=weather, loc_id=loc_id, loc_name=loc_name, save_history=req.save_history
+        )
+
+    def assess_batch(self, db: Session, req: BatchAssessmentRequest) -> BatchAssessmentResponse:
+        """Assess multiple monitored locations with Open-Meteo batching and per-station fault isolation."""
+        failures: list[BatchStationFailure] = []
+        target_rows: list[MonitoredLocation] = []
+
+        if req.location_ids is not None:
+            requested_ids = list(dict.fromkeys(req.location_ids))
+            rows = db.scalars(
+                select(MonitoredLocation).where(MonitoredLocation.location_id.in_(requested_ids))
+            ).all() if requested_ids else []
+            by_id = {r.location_id: r for r in rows}
+            for loc_id in requested_ids:
+                row = by_id.get(loc_id)
+                if row is None:
+                    failures.append(
+                        BatchStationFailure(
+                            location_id=loc_id,
+                            location_name=loc_id,
+                            status_code=404,
+                            error=f"Unknown monitored location_id '{loc_id}'.",
+                        )
+                    )
+                else:
+                    target_rows.append(row)
+            total_requested = len(requested_ids)
+        else:
+            target_rows = list(
+                db.scalars(
+                    select(MonitoredLocation)
+                    .where(MonitoredLocation.active.is_(True))
+                    .order_by(MonitoredLocation.location_id)
+                ).all()
+            )
+            total_requested = len(target_rows)
+
+        targets = [
+            {
+                "location_id": row.location_id,
+                "location_name": f"{row.name}, {row.country}",
+                "latitude": row.latitude,
+                "longitude": row.longitude,
+            }
+            for row in target_rows
+        ]
+        telemetry = self.weather_service.fetch_batch_weather_and_flood(targets)
+
+        results: list[RiskAssessmentResponse] = []
+        cache_hits_count = 0
+        rate_limited = False
+        max_retry_after: float | None = None
+
+        for idx, row in enumerate(target_rows):
+            loc_name = f"{row.name}, {row.country}"
+            if idx in telemetry.failures:
+                exc = telemetry.failures[idx]
+                if exc.is_rate_limited:
+                    rate_limited = True
+                if exc.retry_after_seconds is not None:
+                    max_retry_after = (
+                        exc.retry_after_seconds
+                        if max_retry_after is None
+                        else max(max_retry_after, exc.retry_after_seconds)
+                    )
+                failures.append(
+                    BatchStationFailure(
+                        location_id=row.location_id,
+                        location_name=loc_name,
+                        status_code=exc.status_code or (429 if exc.is_rate_limited else 502),
+                        is_rate_limited=exc.is_rate_limited,
+                        retry_after_seconds=exc.retry_after_seconds,
+                        error=str(exc),
+                    )
+                )
+                continue
+
+            weather = telemetry.responses.get(idx)
+            if weather is None:
+                continue
+            if weather.cache_hit:
+                cache_hits_count += 1
+            try:
+                scored = self._score_and_persist_live(
+                    db,
+                    weather=weather,
+                    loc_id=row.location_id,
+                    loc_name=loc_name,
+                    save_history=req.save_history,
+                )
+                results.append(scored)
+            except Exception as exc:
+                db.rollback()
+                failures.append(
+                    BatchStationFailure(
+                        location_id=row.location_id,
+                        location_name=loc_name,
+                        status_code=500,
+                        error=f"Scoring/persistence error for {row.location_id}: {exc}",
+                    )
+                )
+
+        return BatchAssessmentResponse(
+            total_requested=total_requested,
+            succeeded_count=len(results),
+            failed_count=len(failures),
+            cache_hits_count=cache_hits_count,
+            rate_limited=rate_limited,
+            retry_after_seconds=max_retry_after,
+            results=results,
+            failures=failures,
         )
 
     def simulate_scenario(self, db: Session, req: ScenarioSimulationRequest) -> RiskAssessmentResponse:

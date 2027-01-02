@@ -140,3 +140,34 @@ class RiskHistoryResponse(BaseModel):
 
     total_records: int
     items: list[RiskAssessmentHistoryItem]
+
+
+class BatchAssessmentRequest(BaseModel):
+    """Request to assess multiple monitored stations with batching and fault isolation."""
+
+    location_ids: list[str] | None = Field(default=None, max_length=50)
+    save_history: bool = True
+
+
+class BatchStationFailure(BaseModel):
+    """Per-station error details captured without aborting sibling assessments."""
+
+    location_id: str | None = None
+    location_name: str
+    status_code: int = 502
+    is_rate_limited: bool = False
+    retry_after_seconds: float | None = None
+    error: str
+
+
+class BatchAssessmentResponse(BaseModel):
+    """Aggregated multi-station risk assessment results with partial failure reporting."""
+
+    total_requested: int
+    succeeded_count: int
+    failed_count: int
+    cache_hits_count: int = 0
+    rate_limited: bool = False
+    retry_after_seconds: float | None = None
+    results: list[RiskAssessmentResponse] = Field(default_factory=list)
+    failures: list[BatchStationFailure] = Field(default_factory=list)

@@ -13,7 +13,7 @@ import {
   SlidersHorizontal,
   Waves,
 } from "lucide-react";
-import { assessLiveRisk, fetchLocations, simulateScenarioRisk } from "../lib/api";
+import { assessLiveRisk, extractApiErrorMessage, fetchLocations, simulateScenarioRisk } from "../lib/api";
 import { HazardGaugeCard } from "../components/HazardGaugeCard";
 import { ProvenanceBanner } from "../components/ProvenanceBanner";
 import { RiskBadge } from "../components/RiskBadge";
@@ -650,7 +650,12 @@ export function PredictorLabPage() {
       {(liveMutation.isError || simMutation.isError) && (
         <div className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800">
           <AlertCircle className="h-4 w-4 shrink-0" />
-          <span>Prediction request failed. Check coordinates or backend connectivity and retry.</span>
+          <span>
+            {extractApiErrorMessage(
+              liveMutation.error ?? simMutation.error,
+              "Prediction request failed. Check coordinates or backend connectivity and retry."
+            )}
+          </span>
         </div>
       )}
 

@@ -18,7 +18,14 @@ class Settings(BaseSettings):
     DEBUG: bool = True
     API_V1_PREFIX: str = "/api/v1"
     BACKEND_CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173"
-    CACHE_TTL_SECONDS: int = 600
+    CACHE_TTL_SECONDS: int = 1800
+    OPEN_METEO_MIN_REQUEST_INTERVAL_SECONDS: float = 0.25
+    OPEN_METEO_MAX_RETRIES: int = 2
+    OPEN_METEO_RETRY_BACKOFF_SECONDS: float = 0.5
+    OPEN_METEO_MAX_RETRY_WAIT_SECONDS: float = 5.0
+    OPEN_METEO_MAX_COOLDOWN_SECONDS: float = 300.0
+    OPEN_METEO_BATCH_SIZE: int = 10
+    OPEN_METEO_CACHE_COORD_DECIMALS: int = 2
 
     # Database URL: Supabase PostgreSQL in production, local SQLite fallback when unset
     DATABASE_URL: str = ""

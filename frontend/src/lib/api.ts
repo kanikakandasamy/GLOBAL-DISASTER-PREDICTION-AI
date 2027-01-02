@@ -3,6 +3,7 @@ import type {
   AlertEventRead,
   AlertsListResponse,
   AlertStatus,
+  BatchAssessmentResponse,
   CyclonesLiveResponse,
   DashboardOverviewResponse,
   HealthResponse,
@@ -58,6 +59,40 @@ export async function assessLiveRisk(payload: {
 }): Promise<RiskAssessmentResponse> {
   const { data } = await apiClient.post<RiskAssessmentResponse>("/predictions/assess", payload);
   return data;
+}
+
+export async function assessBatchRisk(payload: {
+  location_ids?: string[] | null;
+  save_history?: boolean;
+}): Promise<BatchAssessmentResponse> {
+  const { data } = await apiClient.post<BatchAssessmentResponse>("/predictions/assess-batch", payload, {
+    timeout: 60000,
+  });
+  return data;
+}
+
+export function extractApiErrorMessage(error: unknown, fallback: string): string {
+  if (axios.isAxiosError(error)) {
+    const status = error.response?.status;
+    const rawDetail = (error.response?.data as { detail?: unknown } | undefined)?.detail;
+    const detail = typeof rawDetail === "string" && rawDetail.trim() ? rawDetail.trim() : null;
+    const headers = error.response?.headers as Record<string, unknown> | undefined;
+    const retryAfterRaw = headers?.["retry-after"] ?? headers?.["Retry-After"];
+    const retryAfter =
+      typeof retryAfterRaw === "string" || typeof retryAfterRaw === "number"
+        ? String(retryAfterRaw).trim()
+        : "";
+    if (status === 429) {
+      const waitHint = retryAfter ? ` Please wait ~${retryAfter}s before retrying.` : "";
+      const detailHint = detail ? ` ${detail}` : "";
+      if (waitHint || detailHint) {
+        return `Upstream Open-Meteo rate limit reached (HTTP 429).${waitHint}${detailHint}`.trim();
+      }
+      return "Upstream Open-Meteo rate limit reached (HTTP 429). Please retry briefly.";
+    }
+    if (detail) return detail;
+  }
+  return fallback;
 }
 
 export async function simulateScenarioRisk(
